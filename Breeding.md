@@ -15,7 +15,7 @@ var offspring = objectType.crossOver(parent1, parent2, METHOD);
 // where METHOD is optional, default method is Cossover.UNIFORM
 ```
 
-`Crossover.SINGLE_POINT` and `Crossover.TWO_POINT` are configurable. The default value of `SINGLE_POINT` is `[0.4]`, which means that the first 40% of biases and weights come from parent1, the next 60% from parent2. The default value of 'TWO_POINT` is `[0.4, 0.9]`, which means that the first 40% comes from parent1, the next 50% from parent2, and the last 10% from parent1 again.
+`Crossover.SINGLE_POINT` and `Crossover.TWO_POINT` are configurable. The default value of `SINGLE_POINT` is `[0.4]`, which means that the first 40% of biases and weights come from parent1, the next 60% from parent2. The default value of `TWO_POINT` is `[0.4, 0.9]`, which means that the first 40% comes from parent1, the next 50% from parent2, and the last 10% from parent1 again.
 
 ![](https://upload.wikimedia.org/wikipedia/commons/thumb/5/56/OnePointCrossover.svg/231px-OnePointCrossover.svg.png)![](https://upload.wikimedia.org/wikipedia/commons/thumb/c/cd/TwoPointCrossover.svg/226px-TwoPointCrossover.svg.png)
 
