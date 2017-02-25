@@ -3,7 +3,7 @@ Gynaptic
 * [Mutation](https://github.com/wagenaartje/gynaptic/wiki/Mutation)
 * [Selection](https://github.com/wagenaartje/gynaptic/wiki/Selection)
 * [Breeding](https://github.com/wagenaartje/gynaptic/wiki/Breeding)
-* [GNN](https://github.com/wagenaartje/gynaptic/wiki/GNN)
+* [Evolution](https://github.com/wagenaartje/gynaptic/wiki/Evolution)
 <hr>
 
 Synaptic
