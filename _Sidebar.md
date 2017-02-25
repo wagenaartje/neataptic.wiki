@@ -4,6 +4,7 @@ Gynaptic
 * [Selection](https://github.com/wagenaartje/gynaptic/wiki/Selection)
 * [Breeding](https://github.com/wagenaartje/gynaptic/wiki/Breeding)
 * [GNN](https://github.com/wagenaartje/gynaptic/wiki/GNN)
+<hr>
 
 Synaptic
 * [Architect](https://github.com/cazala/synaptic/wiki/Architect)
