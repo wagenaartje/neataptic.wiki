@@ -1,0 +1,13 @@
+Gynaptic
+* [Home](https://github.com/wagenaartje/gynaptic/wiki)
+* [Mutation](https://github.com/wagenaartje/gynaptic/wiki/Mutation)
+* [Selection](https://github.com/wagenaartje/gynaptic/wiki/Selection)
+* [Breeding](https://github.com/wagenaartje/gynaptic/wiki/Breeding)
+* [GNN](https://github.com/wagenaartje/gynaptic/wiki/GNN)
+
+Synaptic
+* [Architect](https://github.com/cazala/synaptic/wiki/Architect)
+* [Neurons](https://github.com/cazala/synaptic/wiki/Neurons)
+* [Layers](https://github.com/cazala/synaptic/wiki/Layers)
+* [Networks](https://github.com/cazala/synaptic/wiki/Networks)
+* [Trainers](https://github.com/cazala/synaptic/wiki/Trainer)
