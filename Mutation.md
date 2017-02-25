@@ -1,1 +1,44 @@
-Mutation(to be continued)
+[Mutation](https://en.wikipedia.org/wiki/Mutation_(genetic_algorithm)) is necessary for a genetic algorithm. Without any mutation, there is low probability of improvement. Mutating will change the bias or weights in neural networks, changing the output of the neural network. It can have a positive, but also a negative effect on the outcome of the neural network. However, one of the [guidelines](https://en.wikipedia.org/wiki/Genetic_algorithm#Selection) of genetic algorithms is too make sure that only the positive effects will be carried on.
+
+At the moment, there are 4 built-in mutation methods:
+```javascript
+// more to come
+Mutate.SWAP_WEIGHT; // swaps two random weights
+Mutate.SWAP_BIAS; // swaps two random biases
+Mutate.MODIFY_RANDOM_WEIGHT; // takes a random weight, and performs += (Math.random() - 0.5) * 2; on it
+Mutate.MODIFY_RANDOM_BIAS; // takes a random bias, and performs += (Math.random() - 0.5) * 2; on it
+```
+
+
+These methods can be executed on individual `Neurons`, `Layers` and `Networks`. Keep in mind that some methods don't work on certain neural objects. The main function looks like this:
+
+```javascript
+object.mutate(METHOD); // where METHOD is optional, default is Mutate.MODIFY_RANDOM_WEIGHT;
+```
+
+When mutating an individual object, make sure to call the `clear()` method on it first. This will clear contextual data, which has effect on the outcome. Otherwise there won't be a change on the output. 
+
+###### networks
+Accepted mutation methods: `Mutate.SWAP_WEIGHT`, `Mutate.SWAP_BIAS`, `Mutate.MODIFY_RANDOM_WEIGHT` and `Mutate.MODIFY_RANDOM_BIAS`.
+
+```javascript
+var network = new Architect.Perceptron(2,4,2);
+network.clear();
+network.mutate(Mutate.SWAP_BIAS);
+```
+
+###### layers
+Accepted mutation methods: `Mutate.SWAP_WEIGHT`, `Mutate.SWAP_BIAS`, `Mutate.MODIFY_RANDOM_WEIGHT` and `Mutate.MODIFY_RANDOM_BIAS`.
+
+```javascript
+var layer = new Layer(4);
+layer.clear();
+layer.mutate(Mutate.SWAP_WEIGHT);
+```
+###### neurons
+Accepted mutation methods: `Mutate.SWAP_WEIGHT`, `Mutate.MODIFY_RANDOM_WEIGHT` and `Mutate.MODIFY_RANDOM_BIAS`.
+```javascript
+var neuron = new Neuron();
+neuron.clear();
+neuron.mutate(Mutate.MODIFY_RANDOM_WEIGHT);
+```
