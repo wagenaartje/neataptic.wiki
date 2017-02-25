@@ -26,15 +26,15 @@ var GNN = new Evolution({
 // Loop the evolution process until a certain average score is reached
 var notFinished = true;;
 while(notFinished){
-  evol.evaluate();
-  if(evol.getAverage() > 190){
+  GNN.evaluate();
+  if(GNN.getAverage() > 190){
     notFinished = false;
   }
 
-  evol.select();
-  evol.crossOver();
-  evol.mutate();
-  evol.replace();
+  GNN.select();
+  GNN.crossOver();
+  GNN.mutate();
+  GNN.replace();
 };
 ```
 
