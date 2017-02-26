@@ -1,4 +1,6 @@
-The `Evolution` function lets you create your own genetic neural network algorithm with just a few lines of code. The function is highly configurable allowing you to adapt it to any situation. Nearly all options have a default setting, except for the `fitnessFunction`, which you have to write yourself. Below is a list with all the options explained, followed by an example.
+The `Evolution` function lets you create your own genetic neural network algorithm with just a few lines of code. The function is highly configurable allowing you to adapt it to any situation. Nearly all options have a default setting, except for the `fitnessFunction`, which you have to write yourself. 
+
+### Main usage
 
 Creating a custom genetic algorithm is simple, e.g.:
 
@@ -44,6 +46,8 @@ while(notFinished){
   evol.replace();
 };
 ```
+
+### Options
 ##### size
 Sets the size of your pool. If you set it to 100 for example, there will be 100 neural networks in each generation. The default value is `50`.
 ##### mutationRate
