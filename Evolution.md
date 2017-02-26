@@ -1,5 +1,49 @@
 The `Evolution` function lets you create your own genetic neural network algorithm with just a few lines of code. The function is highly configurable allowing you to adapt it to any situation. Nearly all options have a default setting, except for the `fitnessFunction`, which you have to write yourself. Below is a list with all the options explained, followed by an example.
 
+Creating a custom genetic algorithm is simple, e.g.:
+
+```js
+var evol = new Evolution({
+  size: 50,
+  mutationRate: 0.05,
+  networkSize: [1,4,1],
+  mutationMethod: [Mutate.MODIFY_RANDOM_BIAS, Mutate.MODIFY_RANDOM_WEIGHT],
+  crossOverMethod: [Crossover.UNIFORM, Crossover.AVERAGE],
+  selectionMethod: [Selection.FITNESS_PROPORTIONATE],
+  elitism: 5,
+  // fitnessFunction is the only compulsory option
+  fitnessFunction: function(network){
+     return Math.round(network.activate([0]) * 200);
+  }
+});
+```
+
+After you have set up the genetic algorithm, you should make a working loop as follows:
+
+`.evaluate() -> .select() -> .crossOver() -> .mutate() -> .replace()`
+
+* `.evaluate()` evaluates the current population, assigning them scores
+* `.select()` selects neural networks for breeding
+* `.crossOver()` creates new neural networks from the selection
+* `.mutates()` mutates the new creatures with a `mutationRate` chance
+* `.replace()` replaces the old population with the new population
+
+The mutate operation does not have to be called, but should always be called after the crossover and before the replacement. All other functions should be called in the same other as provided above.
+
+So a loop could look something like this:
+```js
+var notFinished = true;;
+while(notFinished){
+  evol.evaluate();
+  if(evol.getAverage() > 190){
+    notFinished = false;
+  }
+  evol.select();
+  evol.crossOver();
+  evol.mutate();
+  evol.replace();
+};
+```
 ##### size
 Sets the size of your pool. If you set it to 100 for example, there will be 100 neural networks in each generation. The default value is `50`.
 ##### mutationRate
