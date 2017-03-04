@@ -82,4 +82,4 @@ Saves the entire pool to an array.
 ##### importPool
 Replaces the entire pool with a given pool.
 
-Example of a GNN coming here soon!
+Visit [https://wagenaartje.github.io/gynaptic/](https://wagenaartje.github.io/gynaptic/) for a running example.
