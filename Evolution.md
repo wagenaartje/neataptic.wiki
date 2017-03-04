@@ -74,4 +74,12 @@ Sets the network size of the evolutionary algorithm. Note that this is **not** t
 ##### elitism
 Sets the elitism amount of the evolutionary algorithm. [Elitism](https://en.wikipedia.org/wiki/Genetic_algorithm#Elitism) means copying the best `n` neural networks from the previous generation to the next generation without having a crossover step in betwee. These neural networks still have `mutationRate` chance of being mutated though! The default value is `1/20` of `size`.
 
+### Functions
+##### getFittestGenome
+Returns the fittest genome, must be called after evaluate().
+##### exportPool
+Saves the entire pool to an array.
+##### importPool
+Replaces the entire pool with a given pool.
+
 Example of a GNN coming here soon!
