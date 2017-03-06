@@ -54,6 +54,8 @@ Sets the size of your pool. If you set it to 100 for example, there will be 100 
 Sets the mutation rate of the new population. If you set the mutation to 0.1, there will be a 10% chance of a neural network mutating. If you have a neural network with size 100, there will be approximately 10 mutations. The default value is `0.05`.
 ##### mutationMethod 
 Sets the [mutation method](https://github.com/wagenaartje/gynaptic/wiki/Mutation) used in the evolutionary algorithm. The methods should be specified in an array, e.g. `[Mutate.SWAP_BIAS]`. Multiple mutation methods can be given, the algorithm will choose one of these randomly every mutation. The default value is `[Mutate.MODIFY_RANDOM_WEIGHT]`.
+##### generationMethod
+Sets the [generation method](https://github.com/wagenaartje/gynaptic/wiki/Generation) used in the evolutionary algorithm. The methods should be specified in an array, e.g. `[Generation.DEFAULT]`. Multiple mutation methods can be given, the algorithm will choose one of these randomly every mutation. The default value is `[Generation.POINTS]`.
 ##### crossOverMethod
 Sets the [crossover method](https://github.com/wagenaartje/gynaptic/wiki/Breeding) used in the evolutionary algorithm. The methods should be specified in an array, e.g. `[Crossover.TWO_POINT]`. Multiple crossover methods can be given, the algorithm will choose one of these randomly every crossover. The default value is `[Crossover.UNIFORM]`.
 ##### selectionMethod 
