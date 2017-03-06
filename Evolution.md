@@ -12,6 +12,7 @@ var evol = new Evolution({
   mutationMethod: [Mutate.MODIFY_RANDOM_BIAS, Mutate.MODIFY_RANDOM_WEIGHT],
   crossOverMethod: [Crossover.UNIFORM, Crossover.AVERAGE],
   selectionMethod: [Selection.FITNESS_PROPORTIONATE],
+  generationMethod: [Generation.POINTS],
   elitism: 5,
   // fitnessFunction is the only compulsory option
   fitnessFunction: function(network){
