@@ -1,5 +1,6 @@
 Gynaptic
 * [Home](https://github.com/wagenaartje/gynaptic/wiki)
+* [Generation](https://github.com/wagenaartje/gynaptic/wiki/Generation)
 * [Mutation](https://github.com/wagenaartje/gynaptic/wiki/Mutation)
 * [Selection](https://github.com/wagenaartje/gynaptic/wiki/Selection)
 * [Breeding](https://github.com/wagenaartje/gynaptic/wiki/Breeding)
