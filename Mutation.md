@@ -1,5 +1,7 @@
 [Mutation](https://en.wikipedia.org/wiki/Mutation_(genetic_algorithm)) is an important aspect of genetic algorithms. Without any mutation, there is low probability of improvement. Mutating will change the bias or weights in neural networks, changing the output of the neural network. It can have a positive, but also a negative effect on the outcome of the neural network. However, one of the [guidelines](https://en.wikipedia.org/wiki/Genetic_algorithm#Selection) of genetic algorithms is too make sure that only the positive effects will be carried on.
 
+# Methods
+
 At the moment, there are 6 built-in mutation methods:
 #### SWAP_WEIGHT
 ```javascript
@@ -32,15 +34,15 @@ Mutate.MODIFY_NEURONS
 ```
 Adds or removes a random neuron, connects 'Layer.connectionType.ALL_TO_ALL
 
+***
+
+# Usage
 These methods can be executed on individual `Neurons`, `Layers` and `Networks`. Keep in mind that some methods don't work on certain neural objects. The main function looks like this:
 
 ```javascript
 object.mutate(METHOD); // where METHOD is optional, default is Mutate.MODIFY_RANDOM_WEIGHT;
 ```
 
-***
-
-### Usage
 When mutating an individual object, make sure to call the `clear()` method on it first. This will clear contextual data, which has effect on the outcome. Otherwise there won't be a change on the output. 
 
 ###### networks
