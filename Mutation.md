@@ -23,12 +23,14 @@ Modifies a randomly selected connection weight by a random configurable amount
 Mutate.MODIFY_RANDOM_BIAS
 ```
 Modifies a randomly selected neuron bias by a random configurable amount
-#### MODIFY_CONNECTIONS
+#### MODIFY_CONNECTIONS 
+(not working for Neurons and Layers yet)
 ```javascript
 Mutate.MODIFY_CONNECTIONS; // adds or removes a random connection
 ```
 Adds or removes a random connection in a network. Could possibly create memory networks or liquid networks. If a neuron is left with no input connection by this method, the neuron will be removed from the network!
-#### NEURONS
+#### MODIFY_NEURONS
+(not working for Neurons and Layers yet)
 ```javascript
 Mutate.MODIFY_NEURONS
 ```
