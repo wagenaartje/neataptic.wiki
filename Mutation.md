@@ -5,8 +5,10 @@ At the moment, there are 4 built-in mutation methods:
 // more to come
 Mutate.SWAP_WEIGHT; // swaps two random weights
 Mutate.SWAP_BIAS; // swaps two random biases
-Mutate.MODIFY_RANDOM_WEIGHT; // takes a random weight, and performs += (Math.random() - 0.5) * 2; on it
-Mutate.MODIFY_RANDOM_BIAS; // takes a random bias, and performs += (Math.random() - 0.5) * 2; on it
+Mutate.MODIFY_RANDOM_WEIGHT; // takes a random weight, and modifies its value by a configurable random amount
+Mutate.MODIFY_RANDOM_BIAS; // takes a random bias, and modifies its value by a configurable random amount
+Mutate.MODIFY_CONNECTIONS; // adds or removes a random connection
+Mutate.MODIFY_NEURONS; // adds or removes a random neuron, connects 'Layer.connectionType.ALL_TO_ALL'
 ```
 
 
