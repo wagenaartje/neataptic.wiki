@@ -1,16 +1,36 @@
 [Mutation](https://en.wikipedia.org/wiki/Mutation_(genetic_algorithm)) is an important aspect of genetic algorithms. Without any mutation, there is low probability of improvement. Mutating will change the bias or weights in neural networks, changing the output of the neural network. It can have a positive, but also a negative effect on the outcome of the neural network. However, one of the [guidelines](https://en.wikipedia.org/wiki/Genetic_algorithm#Selection) of genetic algorithms is too make sure that only the positive effects will be carried on.
 
-At the moment, there are 4 built-in mutation methods:
+At the moment, there are 6 built-in mutation methods:
+#### SWAP_WEIGHT
 ```javascript
-// more to come
-Mutate.SWAP_WEIGHT; // swaps two random weights
-Mutate.SWAP_BIAS; // swaps two random biases
-Mutate.MODIFY_RANDOM_WEIGHT; // takes a random weight, and modifies its value by a configurable random amount
-Mutate.MODIFY_RANDOM_BIAS; // takes a random bias, and modifies its value by a configurable random amount
-Mutate.MODIFY_CONNECTIONS; // adds or removes a random connection
-Mutate.MODIFY_NEURONS; // adds or removes a random neuron, connects 'Layer.connectionType.ALL_TO_ALL'
+Mutate.SWAP_WEIGHT
 ```
-
+Swaps two random weights
+#### SWAP_BIAS
+```javascript
+Mutate.SWAP_BIAS
+```
+Swaps to random biases
+#### MODIFY_RANDOM_WEIGHT
+```javascript
+Mutate.MODIFY_RANDOM_WEIGHT
+```
+Modifies a randomly selected connection weight by a random configurable amount
+#### MODIFY_RANDOM_BIAS
+```javascript
+Mutate.MODIFY_RANDOM_BIAS
+```
+Modifies a randomly selected neuron bias by a random configurable amount
+#### MODIFY_CONNECTIONS
+```javascript
+Mutate.MODIFY_CONNECTIONS; // adds or removes a random connection
+```
+Adds or removes a random connection in a network. Could possibly create memory networks or liquid networks. If a neuron is left with no input connection by this method, the neuron will be removed from the network!
+#### NEURONS
+```javascript
+Mutate.MODIFY_NEURONS
+```
+Adds or removes a random neuron, connects 'Layer.connectionType.ALL_TO_ALL
 
 These methods can be executed on individual `Neurons`, `Layers` and `Networks`. Keep in mind that some methods don't work on certain neural objects. The main function looks like this:
 
@@ -18,6 +38,9 @@ These methods can be executed on individual `Neurons`, `Layers` and `Networks`. 
 object.mutate(METHOD); // where METHOD is optional, default is Mutate.MODIFY_RANDOM_WEIGHT;
 ```
 
+***
+
+### Usage
 When mutating an individual object, make sure to call the `clear()` method on it first. This will clear contextual data, which has effect on the outcome. Otherwise there won't be a change on the output. 
 
 ###### networks
