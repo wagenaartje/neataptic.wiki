@@ -48,7 +48,7 @@ object.mutate(METHOD); // where METHOD is optional, default is Mutate.MODIFY_RAN
 ```
 
 ###### networks
-Accepted mutation methods: `Mutate.SWAP_WEIGHT`, `Mutate.SWAP_BIAS`, `Mutate.MODIFY_RANDOM_WEIGHT` and `Mutate.MODIFY_RANDOM_BIAS`.
+Accepted mutation methods: `ALL`
 
 ```javascript
 var network = new Architect.Perceptron(2,4,2);
@@ -57,7 +57,7 @@ network.mutate(Mutate.SWAP_BIAS);
 ```
 
 ###### layers
-Accepted mutation methods: `Mutate.SWAP_WEIGHT`, `Mutate.SWAP_BIAS`, `Mutate.MODIFY_RANDOM_WEIGHT` and `Mutate.MODIFY_RANDOM_BIAS`.
+Accepted mutation methods: `ALL`
 
 ```javascript
 var layer = new Layer(4);
@@ -65,7 +65,7 @@ layer.clear();
 layer.mutate(Mutate.SWAP_WEIGHT);
 ```
 ###### neurons
-Accepted mutation methods: `Mutate.SWAP_WEIGHT`, `Mutate.MODIFY_RANDOM_WEIGHT` and `Mutate.MODIFY_RANDOM_BIAS`.
+Accepted mutation methods: `ALL but Mutate.SWAP_BIAS`
 ```javascript
 var neuron = new Neuron();
 neuron.clear();
