@@ -10,12 +10,14 @@ At the moment, there are 6 built-in mutation methods:
 Mutate.SWAP_WEIGHT
 ```
 Swaps two random weights.
+
 Works on `Neuron`, `Layer` and `Network`.
 #### SWAP_BIAS
 ```javascript
 Mutate.SWAP_BIAS
 ```
 Swaps to random biases.
+
 Works on `Layer` and `Network`.
 #### MODIFY_RANDOM_WEIGHT
 ```javascript
@@ -28,22 +30,29 @@ Works on `Neuron`, `Layer` and `Network`.
 Mutate.MODIFY_RANDOM_BIAS
 ```
 Modifies a randomly selected neuron bias by a random configurable amount.
+
 Works on `Neuron`, `Layer` and `Network`.
 #### MODIFY_CONNECTIONS 
 ```javascript
 Mutate.MODIFY_CONNECTIONS; // adds or removes a random connection
 ```
 Adds or removes a random connection in a network. Could possibly create memory networks or liquid networks. If a neuron is left with no input connection by this method, the neuron will be removed from the network!
+
 Works on `Network`.
+
 > This method does not work on layers and neurons because a connection object is referenced at two places; if a connection gets removed from a layer or neuron, the other end of that connection still exists somewhere. Working on a workaround.
+
 #### MODIFY_NEURONS
 (not working for Neurons and Layers yet)
 ```javascript
 Mutate.MODIFY_NEURONS
 ```
-Adds or removes a random neuron, connects 'Layer.connectionType.ALL_TO_ALL
+Adds or removes a random neuron, connects 'Layer.connectionType.ALL_TO_ALL'. 
+
 Works on `Network`.
+
 > This method does not work on layers and neurons because the neuron has to be connected to some other neuron or layer. 
+
 ***
 
 # Usage
