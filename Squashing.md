@@ -20,5 +20,12 @@ SOFTSIGN | ![](https://upload.wikimedia.org/wikipedia/commons/3/38/Activation_so
 SINUSOID | ![](https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Activation_sinusoid.svg/120px-Activation_sinusoid.svg.png) | ![](https://wikimedia.org/api/rest_v1/media/math/render/svg/5fb1266b7f7718442e31e45eef3d81bef6a8b9af) | ![](https://wikimedia.org/api/rest_v1/media/math/render/svg/8cba0d31b2482c08dda6ec9adfd04fa7e3d9372f)
 GAUSSIAN | ![](https://upload.wikimedia.org/wikipedia/commons/thumb/f/fe/Activation_gaussian.svg/120px-Activation_gaussian.svg.png) | ![](https://wikimedia.org/api/rest_v1/media/math/render/svg/1bed0b77b34cab03996deb42d464becab2f05636) | ![](https://wikimedia.org/api/rest_v1/media/math/render/svg/70a7b3d396a5e9e1fc5395a0017733abba868169)
 
+# Usage 
+By default, a neuron uses a [Logistic Sigmoid](http://en.wikipedia.org/wiki/Logistic_function) as its squashing/activation function. You can change that property the following way:
+
+```javascript
+var A = new Neuron();
+A.squash = Neuron.squash.TANH;
+```
 
 
