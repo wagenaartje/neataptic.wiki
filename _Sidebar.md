@@ -5,10 +5,12 @@ Genetics
 * [Selection](https://github.com/wagenaartje/gynaptic/wiki/Selection)
 * [Breeding](https://github.com/wagenaartje/gynaptic/wiki/Breeding)
 * [Evolution](https://github.com/wagenaartje/gynaptic/wiki/Evolution)
+
 <hr>
 
 Additionals
 * [Squashing](https://github.com/wagenaartje/gynaptic/wiki/Squashing)
+
 <hr>
 
 Synaptic
