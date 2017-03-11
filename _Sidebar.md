@@ -1,10 +1,14 @@
-Gynaptic
+Genetics
 * [Home](https://github.com/wagenaartje/gynaptic/wiki)
 * [Generation](https://github.com/wagenaartje/gynaptic/wiki/Generation)
 * [Mutation](https://github.com/wagenaartje/gynaptic/wiki/Mutation)
 * [Selection](https://github.com/wagenaartje/gynaptic/wiki/Selection)
 * [Breeding](https://github.com/wagenaartje/gynaptic/wiki/Breeding)
 * [Evolution](https://github.com/wagenaartje/gynaptic/wiki/Evolution)
+<hr>
+
+Additionals
+* [Squashing](https://github.com/wagenaartje/gynaptic/wiki/Squashing)
 <hr>
 
 Synaptic
