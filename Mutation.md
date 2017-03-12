@@ -31,18 +31,18 @@ object.mutate(METHOD); // where METHOD is optional, default is Mutate.MODIFY_RAN
 ```javascript
 var network = new Architect.Perceptron(2,4,2);
 network.clear();
-network.mutate(Mutate.SWAP_BIAS);
+network.mutate(Methods.Mutate.SWAP_BIAS);
 ```
 
 ###### layers
 ```javascript
 var layer = new Layer(4);
 layer.clear();
-layer.mutate(Mutate.SWAP_WEIGHT);
+layer.mutate(Methods.Mutate.SWAP_WEIGHT);
 ```
 ###### neurons
 ```javascript
 var neuron = new Neuron();
 neuron.clear();
-neuron.mutate(Mutate.MODIFY_RANDOM_WEIGHT);
+neuron.mutate(Methods.Mutate.MODIFY_RANDOM_WEIGHT);
 ```
