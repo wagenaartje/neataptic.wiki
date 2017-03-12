@@ -2,17 +2,17 @@
 
 At the moment, there is 1 built-in selection method:
 ```javascript
-Selection.FITNESS_PROPORTIONATE; // gives networks with a higher fitness a higher chance of selection
+Methods.Selection.FITNESS_PROPORTIONATE; // gives networks with a higher fitness a higher chance of selection
 ```
 
 However, next to selection methods, `ELITISM` is also built in. [Elitism](https://en.wikipedia.org/wiki/Genetic_algorithm#Elitism) allows a genetic algorithm to pass on `n` neural networks with the highest fitness from the previous generation to the new generation, without any crossover steps in between. At the moment, selection is only possible inside an `Evolution` object. They can be passed on as follows:
 
 ```javascript
 var GNN = new Evolution({
-  selectionMethod: [Selection.FITNESS_PROPORTIONATE], // [SELECTION_METHOD_HERE]
+  selectionMethod: [Methods.Selection.FITNESS_PROPORTIONATE], // [SELECTION_METHOD_HERE]
   elitism: 5 // amount of neural networks to keep from generation to generation
 });
 ```
 
-`Selection.FITNESS_PROPORTIONATE` default is `function(r){ return Math.pow(r,2); }`, which means that fitter neural networks are quadratically more likely to be select as parents. The steepness of this curve can be modified easily by changing the `2`.
+`Methods.Selection.FITNESS_PROPORTIONATE` default is `function(r){ return Math.pow(r,2); }`, which means that fitter neural networks are quadratically more likely to be select as parents. The steepness of this curve can be modified easily by changing the `2`.
 
