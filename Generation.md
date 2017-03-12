@@ -4,8 +4,8 @@ By default, randomly geneted neural networks have no turning point at all and al
 
 At the moment, there are 2 built-in generation methods:
 ```js
-Generation.DEFAULT; // is the default generated neural network, minimal search space
-Generation.POINTS; // creates an x-amount of 'turning points'
+Methods.Generation.DEFAULT; // is the default generated neural network, minimal search space
+Methods.Generation.POINTS; // creates an x-amount of 'turning points'
 ```
 
 Generation can only be used as an option in the set up of an 'Evolution'. The configuration of `Generation.POINTS` is quite extensive, these are the defaults:
