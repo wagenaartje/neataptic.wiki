@@ -3,10 +3,10 @@
 At the moment, there are 4 built-in crossover methods:
 ```javascript
 // more to come
-Crossover.SINGLE_POINT; // takes all the values from one parent till a certain point, afterwards the other parent
-Crossover.TWO_POINT; // same as single point, but switches twice
-Crossover.UNIFORM; // the offspring inherits a random 50% of each parents biases and weights
-Crossover.AVERAGE; // the offspring inherits the average value of each weight and bias of its parents
+Methods.Crossover.SINGLE_POINT; // takes all the values from one parent till a certain point, afterwards the other parent
+Methods.Crossover.TWO_POINT; // same as single point, but switches twice
+Methods.Crossover.UNIFORM; // the offspring inherits a random 50% of each parents biases and weights
+Methods.Crossover.AVERAGE; // the offspring inherits the average value of each weight and bias of its parents
 ```
 
 These methods can be executed on sets of `Neurons`, `Layers` and `Networks`. Keep in mind that some methods don't work on certain neural objects. The main function looks like this:
@@ -22,28 +22,28 @@ var offspring = objectType.crossOver(parent1, parent2, METHOD);
 Please note, when you crossover layers or neurons, this will *not* crossover the weights of the connections! In the future, it will be possible to crossover internal connections (self-connections). If you crossover a layer or a neuron, you can use this to construct new connections. You cannot insert these layers or neurons into existing networks, as they won't be connected! Also, if you crossover a network or a layer, they should be the same size!
 
 ###### networks
-Accepted crossover methods: `Crossover.SINGLE_POINT`, `Crossover.TWO_POINT`, `Crossover.UNIFORM` and `Crossover.AVERAGE`.
+Accepted crossover methods: `Methods.Crossover.SINGLE_POINT`, `Methods.Crossover.TWO_POINT`, `Methods.Crossover.UNIFORM` and `Methods.Crossover.AVERAGE`.
 ```javascript
 var network1 = new Architect.Perceptron(2,4,2);
 var network2 = new Architect.Perceptron(2,4,2);
 
-var offspring = Network.crossOver(network1, network2, Crossover.UNIFORM);
+var offspring = Network.crossOver(network1, network2, Methods.Crossover.UNIFORM);
 ```
 
 ###### layers
-Accepted crossover methods: `Crossover.SINGLE_POINT`, `Crossover.TWO_POINT`, `Crossover.UNIFORM` and `Crossover.AVERAGE`.
+Accepted crossover methods: `Methods.Crossover.SINGLE_POINT`, `Methods.Crossover.TWO_POINT`, `Methods.Crossover.UNIFORM` and `Methods.Crossover.AVERAGE`.
 ```javascript
 var layer1 = new Layer(4);
 var layer2 = new Layer(4);
 
-var offspring = Layer.crossOver(layer1, layer2, Crossover.SINGLE_POINT);
+var offspring = Layer.crossOver(layer1, layer2, Methods.Crossover.SINGLE_POINT);
 ```
 
 ###### neurons
-Accepted crossover methods: `Crossover.UNIFORM` and `Crossover.AVERAGE`.
+Accepted crossover methods: `Methods.Crossover.UNIFORM` and `Methods.Crossover.AVERAGE`.
 ```javascript
 var neuron1 = new Neuron();
 var neuron2 = new Neuron();
 
-var offspring = Neuron.crossOver(neuron1, neuron2, Crossover.AVERAGE);
+var offspring = Neuron.crossOver(neuron1, neuron2, Methods.Crossover.AVERAGE);
 ```
