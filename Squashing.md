@@ -25,7 +25,7 @@ By default, a neuron uses a [Logistic Sigmoid](http://en.wikipedia.org/wiki/Logi
 
 ```javascript
 var A = new Neuron();
-A.squash = Neuron.squash.TANH;
+A.squash = Methods.Squash.TANH;
 ```
 
 
