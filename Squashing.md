@@ -12,7 +12,7 @@ RELU | ![](https://upload.wikimedia.org/wikipedia/commons/thumb/f/fe/Activation_
 IDENTITY |![](https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Activation_identity.svg/120px-Activation_identity.svg.png) | ![](https://wikimedia.org/api/rest_v1/media/math/render/svg/f690285952308aa49e3c6aac892df31cad6d1b06) | ![](https://wikimedia.org/api/rest_v1/media/math/render/svg/1f82687d38aa641f513d166b138923a84d7aae86)
 HLIM | ![](https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/Activation_binary_step.svg/120px-Activation_binary_step.svg.png)|![](https://wikimedia.org/api/rest_v1/media/math/render/svg/57c710d836f45b21ac5314fc64f0a117c621cc3b)|![](https://wikimedia.org/api/rest_v1/media/math/render/svg/99761eb4566d128e38329db394513f3a0a8e78e5)
 
-Gynaptic offers 3 extra methods
+Gynaptic offers 3 extra methods, more will be developed in the [future](https://en.wikipedia.org/wiki/Activation_function):
 
 Name | Graph | Equation | Derivative
 ---- | ----- | -------- | ----------
