@@ -1,4 +1,4 @@
-![](https://assets-cdn.github.com/images/modules/profile/profile-joined-github.png)
+![](http://i.imgur.com/TS3Wsii.png)
 
 ## What is gynaptic?
 
