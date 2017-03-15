@@ -19,3 +19,5 @@ Synaptic
 * [Layers](https://github.com/cazala/synaptic/wiki/Layers)
 * [Networks](https://github.com/cazala/synaptic/wiki/Networks)
 * [Trainers](https://github.com/cazala/synaptic/wiki/Trainer)
+
+![](https://assets-cdn.github.com/images/modules/site/home-ill-projects.png?sn)
