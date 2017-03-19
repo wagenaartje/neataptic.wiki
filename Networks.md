@@ -149,11 +149,6 @@ F[1] = input[0];
 
 This improves the performance of the network dramatically.
 
-extend
-======
-
-You can see how to extend a network in the [Examples](http://github.com/cazala/synaptic#examples) section.
-
 toJSON/fromJSON
 ===============
 
@@ -274,7 +269,7 @@ activateWorker(trainingSet[index].input);
 standalone
 ==========
 
-The network can be exported to a single javascript Function. This can be useful when your network is already trained and you just need to use it, since the standalone functions is just one javascript function with an array and operations within, with no dependencies on Synaptic or any other library.
+The network can be exported to a single javascript Function. This can be useful when your network is already trained and you just need to use it, since the standalone functions is just one javascript function with an array and operations within, with no dependencies on Gynaptic or any other library.
 
 ```js
 var inputLayer = new Layer(4);
@@ -329,7 +324,7 @@ The method `neurons()` return an array with all the neurons in the network, in a
 set
 ===
 
-The method `set(layers)` receives an object with layers in the same format as the constructor of `Network` and sets them as the layers of the Network, this is useful when you are extending the `Network` class to create your own architectures. See the [examples](http://github.com/cazala/synaptic#examples) section.
+The method `set(layers)` receives an object with layers in the same format as the constructor of `Network` and sets them as the layers of the Network, this is useful when you are extending the `Network` class to create your own architectures.
 
 ```js
 var inputLayer = new Layer(4);
