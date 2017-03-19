@@ -309,7 +309,11 @@ clone.activate([1,0,1,0]);	 // [0.5466397925108878, 0.5121246668637663]
 
 ### neurons
 
-The method `neurons()` return an array with all the neurons in the network, in activation order.
+The method `neurons()` returns an array with all the neurons in the network, in activation order.
+
+### connections
+
+Returns an object with all the connections of the layer.
 
 ### set
 
