@@ -13,10 +13,10 @@ Additionals
 
 <hr>
 
-Synaptic
+Network architecture
 * [Architect](https://github.com/cazala/synaptic/wiki/Architect)
 * [Neurons](https://github.com/cazala/synaptic/wiki/Neurons)
-* [Layers](https://github.com/cazala/synaptic/wiki/Layers)
+* [Layers](https://github.com/wagenaartje/gynaptic/wiki/Layers)
 * [Networks](https://github.com/cazala/synaptic/wiki/Networks)
 * [Trainers](https://github.com/cazala/synaptic/wiki/Trainer)
 
