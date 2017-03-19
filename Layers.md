@@ -104,4 +104,8 @@ myLayer.set({
 
 ### neurons
 
-The method `neurons()` return an array with all the neurons in the layer, in activation order.
+The method `neurons()` returns an array with all the neurons in the layer, in activation order.
+
+### connections
+
+Returns an object with all the connections of the layer.
