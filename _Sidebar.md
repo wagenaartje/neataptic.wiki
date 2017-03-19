@@ -14,7 +14,7 @@ Additionals
 <hr>
 
 Neural architecture
-* [Architect](https://github.com/cazala/synaptic/wiki/Architect)
+* [Architect](https://github.com/wagenaartje/gynaptic/wiki/Architect)
 * [Neurons](https://github.com/cazala/synaptic/wiki/Neurons)
 * [Layers](https://github.com/wagenaartje/gynaptic/wiki/Layers)
 * [Networks](https://github.com/wagenaartje/gynaptic/wiki/Networks)
