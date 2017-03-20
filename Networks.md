@@ -121,6 +121,17 @@ myNetwork.activate([1,0]); // [0.9871822457132193]
 myNetwork.activate([1,1]); // [0.012950087641929467]
 ```
 
+### merge
+The merge functions takes two networks, the output size of `network1` should be the same size as the input of `network2`. Merging will always be one to one to conserve the purpose of the networks. Usage:
+
+```javascript
+var XOR = Architect.Perceptron(2,4,1); // assume this is a trained XOR
+var NOT = Architect.Perceptron(1,2,1); // assume this is a trained NOT
+
+// combining these will create an XNOR
+var XNOR = Network.merge(XOR, NOT);
+```
+
 ### optimize
 
 Networks get optimized automatically on the fly after its first activation, if you print in the console the `activate` or `propagate` methods of your Network instance after activating it, it will look something like this:
