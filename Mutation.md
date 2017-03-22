@@ -26,7 +26,7 @@ MODIFY_SQUASH | Modifies the squash of a randomly selected neuron | `Neuron`, `L
 These methods can be executed on individual `Neurons`, `Layers` and `Networks`. Keep in mind that some methods don't work on certain neural objects. The main function looks like this:
 
 ```javascript
-object.mutate(METHOD); // where METHOD is optional, default is Mutate.MODIFY_RANDOM_WEIGHT;
+object.mutate(METHOD); // METHOD is optional, default is Mutate.MODIFY_RANDOM_WEIGHT;
 ```
 
 ###### networks
