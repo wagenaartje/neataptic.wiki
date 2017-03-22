@@ -132,6 +132,9 @@ var NOT = Architect.Perceptron(1,2,1); // assume this is a trained NOT
 var XNOR = Network.merge(XOR, NOT);
 ```
 
+### disconnect
+Disconnects ALL the neurons in the network. The network won't be a network anymore, currently working on a `connect()` function which will reconnect the neurons in a desired way.
+
 ### optimize
 
 Networks get optimized automatically on the fly after its first activation, if you print in the console the `activate` or `propagate` methods of your Network instance after activating it, it will look something like this:
