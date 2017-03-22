@@ -16,7 +16,7 @@ var myNetwork = new Network({
 ```
 ### project
 
-A network can project a connection to another, or gate a connection between two others networks in the same way [Layers](https://github.com/wagenaartje/gynaptic/wiki/Layers) do.
+A network can project a connection to a neuron, layer or network. It can also gate a connection between two others networks in the same way [Layers](https://github.com/wagenaartje/gynaptic/wiki/Layers) do.
 You have to provide the network that you want to connect to and the connection type:
 
 ```js
