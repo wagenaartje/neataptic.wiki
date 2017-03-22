@@ -8,7 +8,7 @@ var myLayer = new Layer(5);
 
 ### project
 
-A layer can project a connection to another layer. You have to provide the layer that you want to connect to and the connection type:
+A layer can project a connection to another neuron, layer or network. You have to provide the layer that you want to connect to and the connection type (optional):
 
 ```javascript
 var A = new Layer(5);
