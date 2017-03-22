@@ -28,13 +28,28 @@ So what happens now? The algorithm is going to go iterate over each of these nod
 
 ![](http://i.imgur.com/DHDXOwb.png)
 
-Notice something odd? Node 5 is not receiving any input! That's where the second part of the algorithm comes in play; this will go over each of the nodes again, and when it does not have an input connection it will connect that node to a randomly selected node before that node. So node 5 can get connected from `(1-4)`. So after running the third part:
+Notice something odd? Node 5 is not receiving any input! That's where the second part of the algorithm comes in play; this will go over each of the nodes again, and when it does not have an input connection it will connect that node to a randomly selected node before that node. So node 5 can get connected from `(1-4)`. So after running the second part:
 
 ![](http://i.imgur.com/clR5MTO.png)
 
-Woop! All the nodes have at least one input and at least one output! But it doesn't really look like a network... right? Well look again...
+So all the nodes are connected and play a role in the output. However, in the constructor we also passed an argument `memory`. We set it to 1, meaning that we want to have 1 connection which is a 'memory connection', it's called a memory connection because it connections the previous output of a neuron to the new activation call. It acts like a short term memory. The third part of the algorithm will randomly create this memory connection:
 
-![](http://i.imgur.com/6jgjEn4.png)
+![](http://i.imgur.com/6enj2hz.png)
 
-// to be continued
+The orange arrow represents the memory connection. But wait, this doesn't look like a neural network at all, right? Well you're wrong:
+
+![](http://i.imgur.com/grCdKUh.png)
+
+**And that's all there is to the creation algorithm.**
+
+But what are the advantages and disadvantages of the network?
+
+Advantages:
+* Very flexible, new nodes can be added without shifting all the connections
+* Very easy to mutate for genetic algorithms
+
+Disadvantages:
+* Creation process is random, the same setup will not always work for the same problem
+* If there are >2 inputs and >2 outputs, input might not always have effect on every output (this will be fixed)
+
 
