@@ -10,7 +10,7 @@ var network = new Flexible({
   hidden: [new Layer(2), new Layer(2), new Neuron(), new Layer(4)],
   output: 1,
   memory: 1,
-  ratio: 4
+  ratio: 1
 });
 ```
 
