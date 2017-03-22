@@ -1,6 +1,6 @@
 I have been using Gynaptic for quite some time now and noticed that the `Networks` are a little bit rusty. They can only be created by combining layers, and you must set up the connections of these layers yourself. I was looking for a more **flexible** network type, so naturally I headed for the `Liquid Network` type. After checking the code, these networks aren't as _liquid_ as you might think.
 
-**So I started developing what I call, flexible networks.**
+**So I started developing what I call, brains.**
 
 The way it works is quite different than normal networks. You don't have to set up connections yourself, this is what the constructor will do itself; but you still have the option to configure the connections yourself. The constructor is as follows:
 
@@ -14,7 +14,7 @@ var network = new Flexible({
 });
 ```
 
-So the first interesting thing you might notice; _**what?** I can use `neurons` to create networks?_ Yes you can. 
+So the first interesting thing you might notice; _**what?** I can use `neurons` to create a brain?_ Yes you can. You can use `Layers`, `Neurons` AND `Networks` to construct a brain.
 
 The next interesting part is that instead of having enormous nested objects, the input, hidden and output "nodes" as they are called from now on, are all in óne array. So from the given parameters above, this array is created:
 
