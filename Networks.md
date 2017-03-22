@@ -133,7 +133,10 @@ var XNOR = Network.merge(XOR, NOT);
 ```
 
 ### disconnect
-Disconnects ALL the neurons in the network. The network won't be a network anymore, currently working on a `connect()` function which will reconnect the neurons in a desired way.
+Disconnects ALL the neurons in the network. The network won't be a network anymore, using `connect()` will spawn in new connections with new weights.
+
+### connect
+Connects all the layers in a network with `ALL_TO_ALL` connection. 
 
 ### optimize
 
