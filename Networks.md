@@ -9,9 +9,9 @@ inputLayer.project(hiddenLayer);
 hiddenLayer.project(outputLayer);
 
 var myNetwork = new Network({
-	input: inputLayer,
-	hidden: [hiddenLayer],
-	output: outputLayer
+  input: inputLayer,
+  hidden: [hiddenLayer],
+  output: outputLayer
 });
 ```
 ### project
@@ -22,8 +22,8 @@ You have to provide the network that you want to connect to and the connection t
 ```js
 myNetwork.project(otherNetwork, Methods.Connection.ALL_TO_ALL); 
 /* 	
-	All the neurons in myNetwork's output layer now project a connection
-	to all the neurons in otherNetwork's input layer.
+  All the neurons in myNetwork's output layer now project a connection
+  to all the neurons in otherNetwork's input layer.
 */
 ```
 
@@ -57,19 +57,7 @@ There are three `gateType`'s:
 When a network is activated, an input must be provided to activate the input layer, then all the hidden layers are activated in order, and finally the output layer is activated and its activation is returned.
 
 ```js
-var inputLayer = new Layer(4);
-var hiddenLayer = new Layer(6);
-var outputLayer = new Layer(2);
-
-inputLayer.project(hiddenLayer);
-hiddenLayer.project(outputLayer);
-
-var myNetwork = new Network({
-	input: inputLayer,
-	hidden: [hiddenLayer],
-	output: outputLayer
-});
-
+// with inputsize 4 and outputsize 2
 myNetwork.activate([1,0,1,0]); // [0.5200553602396137, 0.4792707231811006]
 ```
 
@@ -87,30 +75,30 @@ inputLayer.project(hiddenLayer);
 hiddenLayer.project(outputLayer);
 
 var myNetwork = new Network({
-	input: inputLayer,
-	hidden: [hiddenLayer],
-	output: outputLayer
+  input: inputLayer,
+  hidden: [hiddenLayer],
+  output: outputLayer
 });
 
 // train the network
 var learningRate = .3;
 for (var i = 0; i < 20000; i++)
 {
-	// 0,0 => 0
-	myNetwork.activate([0,0]);
-	myNetwork.propagate(learningRate, [0]);
+  // 0,0 => 0
+  myNetwork.activate([0,0]);
+  myNetwork.propagate(learningRate, [0]);
 
-	// 0,1 => 1
-	myNetwork.activate([0,1]);
-	myNetwork.propagate(learningRate, [1]);
+  // 0,1 => 1
+  myNetwork.activate([0,1]);
+  myNetwork.propagate(learningRate, [1]);
 
-	// 1,0 => 1
-	myNetwork.activate([1,0]);
-	myNetwork.propagate(learningRate, [1]);
+  // 1,0 => 1
+  myNetwork.activate([1,0]);
+  myNetwork.propagate(learningRate, [1]);
 
-	// 1,1 => 0
-	myNetwork.activate([1,1]);
-	myNetwork.propagate(learningRate, [0]);
+  // 1,1 => 0
+  myNetwork.activate([1,1]);
+  myNetwork.propagate(learningRate, [0]);
 }
 
 
@@ -144,19 +132,19 @@ Networks get optimized automatically on the fly after its first activation, if y
 
 ```js
 function (input){
-F[1] = input[0];
- F[2] = input[1];
- F[3] = input[2];
- F[4] = input[3];
- F[6] = F[7];
- F[7] = F[8];
- F[7] += F[1] * F[9];
- F[7] += F[2] * F[10];
- F[7] += F[3] * F[11];
- F[7] += F[4] * F[12];
- F[5] = (1 / (1 + Math.exp(-F[7])));
- F[13] = F[5] * (1 - F[5]);
- ...
+  F[1] = input[0];
+  F[2] = input[1];
+  F[3] = input[2];
+  F[4] = input[3];
+  F[6] = F[7];
+  F[7] = F[8];
+  F[7] += F[1] * F[9];
+  F[7] += F[2] * F[10];
+  F[7] += F[3] * F[11];
+  F[7] += F[4] * F[12];
+  F[5] = (1 / (1 + Math.exp(-F[7])));
+  F[13] = F[5] * (1 - F[5]);
+  ...
  ```
 
 This improves the performance of the network dramatically.
@@ -180,37 +168,23 @@ The network can be converted into a WebWorker. This feature doesn't work in node
 // training set
 var learningRate = .3;
 var trainingSet = [
-	{
-		input: [0,0],
-		output: [0]
-	},
-	{
-		input: [0,1],
-		output: [1]
-	},
-	{
-		input: [1,0],
-		output: [1]
-	},
-	{
-		input: [1,1],
-		output: [0]
-	},
+  {
+    input: [0,0],
+    output: [0]
+  },
+  {
+    input: [0,1],
+    output: [1]
+  },
+  {
+    input: [1,0],
+    output: [1]
+  },
+  {
+    input: [1,1],
+    output: [0]
+  },
 ];
-
-// create a network
-var inputLayer = new Layer(2);
-var hiddenLayer = new Layer(3);
-var outputLayer = new Layer(1);
-
-inputLayer.project(hiddenLayer);
-hiddenLayer.project(outputLayer);
-
-var myNetwork = new Network({
-	input: inputLayer,
-	hidden: [hiddenLayer],
-	output: outputLayer
-});
 
 // create a worker
 var myWorker = myNetwork.worker();
@@ -218,56 +192,56 @@ var myWorker = myNetwork.worker();
 // activate the network
 function activateWorker(input)
 {
-	myWorker.postMessage({ 
-		action: "activate",
-		input: input,
-		memoryBuffer: myNetwork.optimized.memory
-	}, [myNetwork.optimized.memory.buffer]);
+  myWorker.postMessage({ 
+    action: "activate",
+    input: input,
+    memoryBuffer: myNetwork.optimized.memory
+  }, [myNetwork.optimized.memory.buffer]);
 }
 
 // backpropagate the network
 function propagateWorker(target){
-	myWorker.postMessage({ 
-		action: "propagate",
-		target: target,
-		rate: learningRate,
-		memoryBuffer: myNetwork.optimized.memory
-	}, [myNetwork.optimized.memory.buffer]);
+  myWorker.postMessage({ 
+    action: "propagate",
+    target: target,
+    rate: learningRate,
+    memoryBuffer: myNetwork.optimized.memory
+  }, [myNetwork.optimized.memory.buffer]);
 }
 
 // train the worker
 myWorker.onmessage = function(e){
-	// give control of the memory back to the network - this is mandatory!
-	myNetwork.optimized.ownership(e.data.memoryBuffer);
+  // give control of the memory back to the network - this is mandatory!
+  myNetwork.optimized.ownership(e.data.memoryBuffer);
 
-	if (e.data.action == "propagate")
-	{
-		if (index >= 4)
-		{
-			index = 0;
-			iterations++;
-			if (iterations % 100 == 0)
-			{
-				var output00 = myNetwork.activate([0,0]);
-				var output01 = myNetwork.activate([0,1]);
-				var output10 = myNetwork.activate([1,0]);
-				var output11 = myNetwork.activate([1,1]);
+  if (e.data.action == "propagate")
+  {
+    if (index >= 4)
+    {
+      index = 0;
+      iterations++;
+      if (iterations % 100 == 0)
+      {
+        var output00 = myNetwork.activate([0,0]);
+        var output01 = myNetwork.activate([0,1]);
+        var output10 = myNetwork.activate([1,0]);
+        var output11 = myNetwork.activate([1,1]);
 
-				console.log("0,0 => ", output00);
-				console.log("0,1 => ", output01);
-				console.log("1,0 => ", output10);
-				console.log("1,1 => ", output11, "\n");
-			}
-		}
+        console.log("0,0 => ", output00);
+	console.log("0,1 => ", output01);
+	console.log("1,0 => ", output10);
+	console.log("1,1 => ", output11, "\n");
+      }
+    }
 
-		activateWorker(trainingSet[index].input);
-	}
+    activateWorker(trainingSet[index].input);
+  }
 
-	if (e.data.action == "activate")
-	{
-		propagateWorker(trainingSet[index].output);	
-		index++;
-	}
+  if (e.data.action == "activate")
+  {
+    propagateWorker(trainingSet[index].output);	
+    index++;
+  }
 }
 
 // kick it
@@ -281,19 +255,6 @@ activateWorker(trainingSet[index].input);
 The network can be exported to a single javascript Function. This can be useful when your network is already trained and you just need to use it, since the standalone functions is just one javascript function with an array and operations within, with no dependencies on Gynaptic or any other library.
 
 ```js
-var inputLayer = new Layer(4);
-var hiddenLayer = new Layer(6);
-var outputLayer = new Layer(2);
-
-inputLayer.project(hiddenLayer);
-hiddenLayer.project(outputLayer);
-
-var myNetwork = new Network({
-	input: inputLayer,
-	hidden: [hiddenLayer],
-	output: outputLayer
-});
-
 var standalone = myNetwork.standalone();
 
 myNetwork.activate([1,0,1,0]); 	// [0.5466397925108878, 0.5121246668637663]
@@ -305,19 +266,6 @@ standalone([1,0,1,0]);	 // [0.5466397925108878, 0.5121246668637663]
 A network can be cloned to a completely new instance, with the same connections and traces.
 
 ```js
-var inputLayer = new Layer(4);
-var hiddenLayer = new Layer(6);
-var outputLayer = new Layer(2);
-
-inputLayer.project(hiddenLayer);
-hiddenLayer.project(outputLayer);
-
-var myNetwork = new Network({
-	input: inputLayer,
-	hidden: [hiddenLayer],
-	output: outputLayer
-});
-
 var clone = myNetwork.clone();
 
 myNetwork.activate([1,0,1,0]); 	// [0.5466397925108878, 0.5121246668637663]
@@ -347,9 +295,9 @@ hiddenLayer.project(outputLayer);
 var myNetwork = new Network();
 
 myNetwork.set({
-	input: inputLayer,
-	hidden: [hiddenLayer],
-	output: outputLayer
+  input: inputLayer,
+  hidden: [hiddenLayer],
+  output: outputLayer
 });
 ```
 
