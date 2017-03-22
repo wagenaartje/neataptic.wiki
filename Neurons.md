@@ -3,12 +3,12 @@ A Neuron can perform basically 4 operations: project connections, gate connectio
 
 ### project
 
-A neuron can project a connection to another neuron (i.e. connect neuron A with neuron B).
+A neuron can project a connection to another neuron, layer or network (i.e. connect neuron A with network B).
 Here is how it's done:
 
 ```javascript
 var A = new Neuron();
-var B = new Neuron();
+var B = new Architect.Perceptron(2,4,2);
 A.project(B); // A now projects a connection to B
 ```
 
@@ -74,6 +74,9 @@ for(var i = 0; i < 20000; i++)
 A.activate(1);
 B.activate(); // 0.006540565760853365
 ```
+
+### disconnect
+Disconnects the neuron. If the neuron is in a network, the network might break. Currently working on a `connect()` function which will reconnect the neuron in a desired way.
 
 #### Squashing function and bias
 
