@@ -8,7 +8,7 @@ At the moment, there are 7 built-in mutation methods:
 
 Name | Action | Availability 
 ---- | ------ | ------------
-SWAP_WEIGHT | Swaps two random connection weights | `Neuron`, `Layer`, `Network`
+SWAP_WEIGHT | Swaps two random connection weights | `Neuron`, `Layer`, `Network`, `Brain`
 SWAP_BIAS | Swaps two random neuron biases | `Layer`, `Network`
 MODIFY_RANDOM_WEIGHT | Modifies a randomly selected connection weight | `Neuron`, `Layer`, `Network`
 MODIFY_RANDOM_BIAS | Modifies a randomly selected neuron bias | `Neuron`, `Layer`, `Network`
