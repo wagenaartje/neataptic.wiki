@@ -76,7 +76,24 @@ B.activate(); // 0.006540565760853365
 ```
 
 ### disconnect
-Disconnects the neuron. If the neuron is in a network, the network might break. Currently working on a `connect()` function which will reconnect the neuron in a desired way.
+Disconnects the neuron completely, or from another node. If the neuron is in a network, the network might break. Currently working on a `connect()` function which will reconnect the neuron in a desired way.
+
+```javascript
+var A = new Neuron();
+var B = new Neuron();
+A.project(B); // A and B now form a connection
+A.disconnect(B); // A and B are disconnected
+```
+
+If you want to disconnect a neuron completely (this is one-sided):
+```javascript
+var A = new Neuron();
+var B = new Neuron();
+var C = new Neuron();
+A.project(B); // A projects to B
+A.project(C); // A projects to C
+A.disconnect(); // all connections are removed
+```
 
 #### Squashing function and bias
 
