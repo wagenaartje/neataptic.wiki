@@ -1,3 +1,5 @@
+# This documentation still has to be made, stay tuned.
+
 I have been using Gynaptic for quite some time now and noticed that the `Networks` are a little bit rusty. They can only be created by combining layers, and you must set up the connections of these layers yourself. I was looking for a more **flexible** network type, so naturally I headed for the `Liquid Network` type. After checking the code, these networks aren't as _liquid_ as you might think.
 
 **So I started developing what I call, brains.**
