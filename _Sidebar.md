@@ -18,6 +18,7 @@ Neural architecture
 * [Neurons](https://github.com/wagenaartje/gynaptic/wiki/Neurons)
 * [Layers](https://github.com/wagenaartje/gynaptic/wiki/Layers)
 * [Networks](https://github.com/wagenaartje/gynaptic/wiki/Networks)
+* [Brains](https://github.com/wagenaartje/gynaptic/wiki/Networks)
 * [Trainer](https://github.com/wagenaartje/gynaptic/wiki/Trainer)
 
 ![](https://assets-cdn.github.com/images/modules/site/home-ill-projects.png?sn)
