@@ -121,7 +121,22 @@ var XNOR = Network.merge(XOR, NOT);
 ```
 
 ### disconnect
-Disconnects ALL the neurons in the network. The network won't be a network anymore, using `connect()` will spawn in new connections with new weights.
+Disconnects ALL the neurons in the network (from each other), or from another node. The network won't be a network anymore if you use `disconnect()` without a node. Using `connect()` will spawn in new connections with new weights.
+
+```javascript
+var B = new Architect.Perceptron(2,4,2);
+myNetwork.project(B); // A and B now form a connection
+myNetwork.disconnect(B); // A and B are disconnected
+```
+
+If you want to disconnect a network completely, it will consist of loose layers afterwards:
+```javascript
+var B = new Neuron();
+var C = new Layer(4);
+myNetwork.project(B); // A projects to B
+myNetwork.project(C); // A projects to C
+myNetwork.disconnect(); // all connections are removed
+```
 
 ### connect
 Connects all the layers in a network with `ALL_TO_ALL` connection. 
