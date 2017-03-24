@@ -15,6 +15,8 @@ MODIFY_RANDOM_BIAS | Modifies a randomly selected neuron bias | `Neuron`, `Layer
 MODIFY_CONNECTIONS | Adds or removes a random connection in a network<sup>1</sup> | `Network`
 MODIFY_NEURONS | Adds or removes a random neuron<sup>2</sup> | `Network` 
 MODIFY_SQUASH | Modifies the squash of a randomly selected neuron | `Neuron`, `Layer`, `Network`
+MODIFY_NODES | Adds or removes a random node in a brain | `Brain`
+MUTATE_NODES | Mutates a randomly selected node in a brain | `Brain`
 
 <sub><sup><sup>1</sup> could possibly create memory networks or liquid networks. If a neuron is left with no input connection by this method, the neuron will be removed from the network! This method does not work on layers and neurons because a connection object is referenced at two places; if a connection gets removed from a layer or neuron, the other end of that connection still exists somewhere. Working on a workaround</sup></sub>
 
