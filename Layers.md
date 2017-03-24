@@ -92,8 +92,24 @@ B.activate(); // [0.004606949693864496, 0.004606763721459169]
 ```
 
 ### disconnect
-Disconnects ALL the neurons in the layer. If the layer is in a network, the network might break. Currently working on a `connect()` function which will reconnect the neurons in a desired way.
+Disconnects ALL the neurons in the layer, or disconnects the entire layer from another node. If the layer is in a network, the network might break. Currently working on a `connect()` function which will reconnect the neurons in a desired way.
 
+```javascript
+var A = new Layer(5);
+var B = new Architect.Perceptron(2,4,2);
+A.project(B); // A and B now form a connection
+A.disconnect(B); // A and B are disconnected
+```
+
+If you want to disconnect a layer completely (this is one-sided):
+```javascript
+var A = new Layer(2);
+var B = new Neuron();
+var C = new Architect.Perceptron(5,2,3);
+A.project(B); // A projects to B
+A.project(C); // A projects to C
+A.disconnect(); // all connections are removed
+```
 
 #### Squashing function and bias
 
