@@ -11,7 +11,7 @@ var evol = new Evolution({
   size: 50,
   mutationRate: 0.05,
   networkSize: [1,4,1],
-  mutationMethod: [Methods.Mutate.MODIFY_RANDOM_BIAS],
+  mutationMethod: [Methods.Mutation.MODIFY_RANDOM_BIAS],
   crossOverMethod: [Methods.Crossover.UNIFORM, Methods.Crossover.AVERAGE],
   selectionMethod: [Methods.Selection.FITNESS_PROPORTIONATE],
   generationMethod: [Methods.Generation.POINTS],
@@ -56,7 +56,7 @@ Sets the size of your pool. If you set it to 100 for example, there will be 100 
 ##### mutationRate
 Sets the mutation rate of the new population. If you set the mutation to 0.1, there will be a 10% chance of a neural network mutating. If you have a neural network with size 100, there will be approximately 10 mutations. The default value is `0.05`.
 ##### mutationMethod 
-Sets the [mutation method](https://github.com/wagenaartje/gynaptic/wiki/Mutation) used in the evolutionary algorithm. The methods should be specified in an array, e.g. `[Methods.Mutate.SWAP_BIAS]`. Multiple mutation methods can be given, the algorithm will choose one of these randomly every mutation. The default value is `[Methods.Mutate.MODIFY_RANDOM_WEIGHT]`.
+Sets the [mutation method](https://github.com/wagenaartje/gynaptic/wiki/Mutation) used in the evolutionary algorithm. The methods should be specified in an array, e.g. `[Methods.Mutation.SWAP_BIAS]`. Multiple mutation methods can be given, the algorithm will choose one of these randomly every mutation. The default value is `[Methods.Mutation.MODIFY_RANDOM_WEIGHT]`.
 ##### generationMethod
 Sets the [generation method](https://github.com/wagenaartje/gynaptic/wiki/Generation) used in the evolutionary algorithm. The methods should be specified in an array, e.g. `[Methods.Generation.DEFAULT]`. Multiple mutation methods can be given, the algorithm will choose one of these randomly every mutation. The default value is `[Methods.Generation.POINTS]`.
 ##### crossOverMethod
