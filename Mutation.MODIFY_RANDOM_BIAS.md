@@ -4,8 +4,8 @@ The `Methods.Mutation.MODIFY_RANDOM_BIAS` method will pick a random neuron in th
 
 Name | Effect
 ---- | ----
-config.min | Will set the lower bound of the modification
-config.max | Will set the upper bound of the modification
+config.min | `decimal` Will set the lower bound of the modification
+config.max | `decimal` Will set the upper bound of the modification
 
 The modification get's calculated as follows: 
 
