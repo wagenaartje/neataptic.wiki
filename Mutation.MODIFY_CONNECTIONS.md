@@ -4,6 +4,6 @@ The `Methods.Mutation.MODIFY_CONNECTIONS` will either create or break a connecti
 
 Name | Effect
 ---- | ----
-config.memory | (boolean) if it should create memory connections (connections pointing backwards)
+config.memory | `boolean` if it should create memory connections (connections pointing backwards)
 
 Allowed node types: `Network`, `Brain`
