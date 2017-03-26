@@ -18,7 +18,7 @@ var GNN = new Evolution({
   elitism: 5,
   mutationRate: 0.05,
   networkSize = [1,4,1],
-  mutationMethod: [Methods.Mutate.MODIFY_RANDOM_BIAS, Methods.Mutate.MODIFY_RANDOM_WEIGHT],
+  mutationMethod: [Methods.Mutation.MODIFY_RANDOM_BIAS, Methods.Mutation.MODIFY_RANDOM_WEIGHT],
   crossOverMethod: [Methods.Crossover.UNIFORM, Methods.Crossover.AVERAGE],
   selectionMethod: [Methods.Selection.FITNESS_PROPORTIONATE],
   fitnessFunction: function(network){
