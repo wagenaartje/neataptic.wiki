@@ -27,25 +27,25 @@ MODIFY_NODES | Adds or removes a random node in a brain | `Brain`
 These methods can be executed on individual `Neurons`, `Layers` and `Networks`. Keep in mind that some methods don't work on certain neural objects. The main function looks like this:
 
 ```javascript
-object.mutate(METHOD); // METHOD is optional, default is Mutate.MODIFY_RANDOM_WEIGHT;
+object.mutate(METHOD); // METHOD is optional, default is Methods.Mutation.MODIFY_RANDOM_WEIGHT;
 ```
 
 ###### networks
 ```javascript
 var network = new Architect.Perceptron(2,4,2);
 network.clear();
-network.mutate(Methods.Mutate.SWAP_BIAS);
+network.mutate(Methods.Mutation.SWAP_BIAS);
 ```
 
 ###### layers
 ```javascript
 var layer = new Layer(4);
 layer.clear();
-layer.mutate(Methods.Mutate.SWAP_WEIGHT);
+layer.mutate(Methods.Mutation.SWAP_WEIGHT);
 ```
 ###### neurons
 ```javascript
 var neuron = new Neuron();
 neuron.clear();
-neuron.mutate(Methods.Mutate.MODIFY_RANDOM_WEIGHT);
+neuron.mutate(Methods.Mutation.MODIFY_RANDOM_WEIGHT);
 ```
