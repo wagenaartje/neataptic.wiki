@@ -14,7 +14,7 @@ Name | Action | Availability
 [MODIFY_RANDOM_BIAS](https://github.com/wagenaartje/gynaptic/wiki/Mutation.MODIFY_RANDOM_BIAS) | Modifies a randomly selected neuron bias | `Neuron`, `Layer`, `Network`
 [MODIFY_CONNECTIONS](https://github.com/wagenaartje/gynaptic/wiki/Mutation.MODIFY_CONNECTIONS) | Adds or removes a random connection in a network<sup>1</sup> | `Network`, `Brain`
 [MODIFY_NODES](https://github.com/wagenaartje/gynaptic/wiki/Mutation.MODIFY_NODES) | Adds or removes a random node/neuron<sup>2</sup> | `Network`, `Brain`
-[MODIFY_SQUASH]https://github.com/wagenaartje/gynaptic/wiki/Mutation.MODIFY_SQUASH) | Modifies the squash of a randomly selected neuron | `Neuron`, `Layer`, `Network`
+[MODIFY_SQUASH](https://github.com/wagenaartje/gynaptic/wiki/Mutation.MODIFY_SQUASH) | Modifies the squash of a randomly selected neuron | `Neuron`, `Layer`, `Network`
 [MUTATE_NODES](https://github.com/wagenaartje/gynaptic/wiki/Mutation.MUTATE_NODES) | Mutates a node in a brain | `Brain`
 
 <sub><sup><sup>1</sup> if a neuron is left with no input connection by this method, the neuron will be removed from the network!</sup></sub>
