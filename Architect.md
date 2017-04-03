@@ -1,6 +1,35 @@
-The Architect contains built-in architectures, ready to use.
+You can construct networks designed entirely by your own with the following function:
 
-### Perceptron
+## Construct
+For example, I want to have a network that looks like a square:
+
+```javascript
+var A = new Node();
+var B = new Node();
+var C = new Node();
+var D = new Node();
+
+// Create connections
+A.connect(B);
+A.connect(C);
+B.connect(D);
+C.connect(D);
+
+// Construct a network
+var network = Architect.Construct([A, B, C, D]);
+```
+
+And voila:
+
+![Square](https://i.gyazo.com/16f43a9324236b0e79923aeb433b3734.png)
+
+Basically a square, but stretched out, right?
+
+<hr>
+
+The Architect also contains built-in architectures, ready to use.
+
+## Perceptron
 
 This architecture allows you to create multilayer perceptrons, also known as feed-forward neural networks. They consist of a sequence of layers, each fully connected to the next one. 
 
@@ -17,58 +46,28 @@ And this is a deep multilayer perceptron with 2 neurons in the input layer, 4 hi
 ```javascript
 var myPerceptron = new Architect.Perceptron(2, 10, 10, 10, 10, 1);
 ```
-### LSTM
 
-The [long short-term memory](http://en.wikipedia.org/wiki/Long_short_term_memory) is an architecture well-suited to learn from experience to classify, process and predict time series when there are very long time lags of unknown size between important events.
-
-![long short-term memory](http://people.idsia.ch/~juergen/lstmcell4.jpg "Long Short-Term Memory Architecture")
-
-To use this architecture you have to set at least one input layer, one memory block assembly (consisting of four layers: input gate, memory cell, forget gate and output gate), and an output layer.
+## Random
+This is similar to a liquid state machine network. However, gating connections has not yet been integrated.
 
 ```javascript
-var myLSTM = new Architect.LSTM(2,6,1);
+Architect.Random(input_size, hidden_size, output_size, ratio);
 ```
 
-Also you can set many layers of memory blocks:
+`input_size` : amount of input nodes
+`hidden_size` : amount of nodes inbetween input and output
+`output_size` : amount of output nodes
+`ratio` : amount of connections with respect to hidden_size (connection amount: hidden_size * ratio)
+
+For example:
 
 ```javascript
-var myLSTM = new Architect.LSTM(2,4,4,4,1);
+network = new Architect.Random(1, 20, 2, 1);
+drawGraph(parent1.graph(1000, 800), '.svg');
 ```
 
-That LSTM network has 3 memory block assemblies, with 4 memory cells each, and their own input gates, memory cells, forget gates and output gates.
+will produce:
 
-### Liquid
+![Random network](https://i.gyazo.com/8eadf7d6d87b2daa53fd54ba8be10a9f.png)
 
-The `Liquid` architecture allows you to create [Liquid State Machines](http://en.wikipedia.org/wiki/Liquid_state_machine). In these networks, neurons are randomly connected to each other. The recurrent nature of the connections turns the time varying input into a spatio-temporal pattern of activations in the network nodes.
 
-To use this architecture you have to set the size of the input layer, the size of the pool, the size of the output layer, the number of random connections in the pool, and the number of random gates among the connections.
-
-```javascript
-var input = 2;
-var pool = 20;
-var output = 1;
-var connections = 30;
-var gates = 10;
-
-var myLiquidStateMachine = new Architect.Liquid(input, pool, output, connections, gates);
-```
-
-### Hopfield
-
-The [Hopfield](http://en.wikipedia.org/wiki/Hopfield_network) architecture serves as content-addressable memory. They are trained to remember patterns and then when feeding new patterns to the network it returns the most similar one from the patterns it was trained to remember.
-
-```javascript
-var hopfield = new Architect.Hopfield(10) // create a network for 10-bit patterns
-
-// teach the network two different patterns
-hopfield.learn([
-	[0, 1, 0, 1, 0, 1, 0, 1, 0, 1],
-	[1, 1, 1, 1, 1, 0, 0, 0, 0, 0]
-])
-
-// feed new patterns to the network and it will return the most similar to the ones it was trained to remember
-hopfield.feed([0,1,0,1,0,1,0,1,1,1]) // [0, 1, 0, 1, 0, 1, 0, 1, 0, 1]
-hopfield.feed([1,1,1,1,1,0,0,1,0,0]) // [1, 1, 1, 1, 1, 0, 0, 0, 0, 0]
-```
-
-You can create your own architectures by extending the `Network` class.
