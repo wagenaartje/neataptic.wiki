@@ -5,11 +5,11 @@ At the moment, there is 1 built-in selection method:
 Methods.Selection.FITNESS_PROPORTIONATE; // gives networks with a higher fitness a higher chance of selection
 ```
 
-However, next to selection methods, `ELITISM` is also built in. [Elitism](https://en.wikipedia.org/wiki/Genetic_algorithm#Elitism) allows a genetic algorithm to pass on `n` neural networks with the highest fitness from the previous generation to the new generation, without any crossover steps in between. At the moment, selection is only possible inside an `Evolution` object. They can be passed on as follows:
+However, next to selection methods, `ELITISM` is also built in. [Elitism](https://en.wikipedia.org/wiki/Genetic_algorithm#Elitism) allows a genetic algorithm to pass on `n` neural networks with the highest fitness from the previous generation to the new generation, without any crossover steps in between. At the moment, selection is only possible inside a `Neat` object. They can be passed on as follows:
 
 ```javascript
-var GNN = new Evolution({
-  selectionMethod: [Methods.Selection.FITNESS_PROPORTIONATE], // [SELECTION_METHOD_HERE]
+var evolution = new Neat({
+  selection: [Methods.Selection.FITNESS_PROPORTIONATE], 
   elitism: 5 // amount of neural networks to keep from generation to generation
 });
 ```
