@@ -1,5 +1,6 @@
 Main
 * [Home](https://github.com/wagenaartje/gynaptic/wiki)
+* [Graph](https://github.com/wagenaartje/gynaptic/wiki/graph)
 
 <hr>
 
