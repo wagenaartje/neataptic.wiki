@@ -114,37 +114,3 @@ trainer.trainAsync(trainingSet)
 ### test
 
 This method accepts the same arguments as `train(dataSet, options)`. It will iterate over the dataSet, activating the network. It returns the elapsed time and the error (by default, the MSE, but you can specify the cost function in the `options`, same way as in `train()`).
-
-### XOR
-
-This method trains an XOR to the network, is useful when you are experimenting with different architectures and you want to test and compare their performances:
-
-```javascript
-var trainer = new Trainer(myNetwork);
-trainer.XOR(); // {error: 0.004999821588193305, iterations: 21333, time: 111}
-```
-
-### DSR
-
-This method trains the network to complete a Discrete Sequence Recall, which is a task for testing context memory in neural networks.
-
-```javascript
-trainer.DSR({
-	targets: [2,4],
-	distractors: [3,5],
-	prompts: [0,1],	
-	length: 10	
-});
-```
-
-
-### ERG
-
-This method trains the network to pass an [Embedded Reber Grammar](http://www.willamette.edu/~gorr/classes/cs449/reber.html) test.
-
-`trainer.ERG();`
-
-
-### timingTask
-
-This test challenges the network to complete a [timing task](https://github.com/cazala/synaptic/issues/30#issuecomment-97624779).
