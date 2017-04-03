@@ -13,7 +13,8 @@ input    | input size
 output   | output size
 nodes    | array of nodes
 connections | array of connections
-### activate
+
+## activate
 Activates the network. It will activate all the nodes in activation order and produce an output. 
 
 ``` javascript
@@ -23,7 +24,7 @@ var myNetwork = new Network(3, 2);
 myNetwork.activate([0.8, 1, 0.21]); // gives: [0.49, 0.51]
 ```
 
-### propagate
+## propagate
 This function allows you to teach the network. If you want to do more complex training, use the [Trainer](https://github.com/wagenaartje/neataptic/wiki/Trainer) object.
 
 ```javascript
@@ -47,7 +48,7 @@ network.propagate(learning_rate, desired_output);
 ```
 
 
-### merge
+## merge
 The merge functions takes two networks, the output size of `network1` should be the same size as the input of `network2`. Merging will always be one to one to conserve the purpose of the networks. Usage:
 
 ```javascript
@@ -58,14 +59,14 @@ var NOT = Architect.Perceptron(1,2,1); // assume this is a trained NOT
 var XNOR = Network.merge(XOR, NOT);
 ```
 
-### connect
+## connect
 Connects two nodes in the network:
 
 ```javascript
 myNetwork.connect(myNetwork.nodes[4], myNetwork.nodes[5]);
 ```
 
-### disconnect
+## disconnect
 Disconnects two nodes in the network:
 
 ```javascript
@@ -73,11 +74,11 @@ myNetwork.disconnect(myNetwork.nodes[4], myNetwork.nodes[5]);
 // now node 4 does not have an effect on the output of node 5 anymore 
 ```
 
-### mutate
+## mutate
 
 Mutates the network. See [Methods/Mutation](https://github.com/wagenaartje/neataptic/wiki/Mutation).
 
-### toJSON/fromJSON
+## toJSON/fromJSON
 
 Networks can be stored as JSON's and then restored back:
 
@@ -89,7 +90,7 @@ var imported = Network.fromJSON(exported);
 `imported` will be a new instance of `Network` that is an exact clone of `myNetwork`.
 
 
-### crossOver
+## crossOver
 
 Creates a new 'baby' network from two parent networks. Networks are not required to have the same size, however input and output size should be the same!
 
