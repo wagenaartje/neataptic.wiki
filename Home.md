@@ -1,10 +1,10 @@
 ![](http://i.imgur.com/TS3Wsii.png)
 
-## What is gynaptic?
+## What is Neataptic?
 
-Gynaptic is an architecture-free [neural network](https://en.wikipedia.org/wiki/Artificial_neural_network) library with implementations to create [genetic neural networks](https://en.wikipedia.org/wiki/Neuroevolution). It gives the user the ability to create train neurol networks with evolutionary algorithms with just a few lines of code. The library is constantly updated with new mutation, crossover and selection methods. Gynaptics' main neural network code comes from the library [Synaptic](https://github.com/cazala/synaptic) by [Juan Cazala](https://github.com/cazala). Gynaptic will stay up to date with Synaptic's improvements as much as possible.
+Neataptic is thé Javascript neural network solution. Not only does it allow you to create neural networks on-the-go, it also allows you to visualise your networks to understand what's really going on. An important aspect that neataptic introduces in comparison with its competitors is neuro-evolution. You can evolve neural networks through a process described in the NEAT paper. 
 
-Some of the pages on the right will redirect you to Synaptic's wiki. These pages will be rewritten for gynaptic soon.
+This allows compability with all kinds of projects; training an XOR gate, controlling a robot or a image classifier.
 
 
 ## Genetic neural network example
@@ -12,33 +12,45 @@ Some of the pages on the right will redirect you to Synaptic's wiki. These pages
 This is an example of the creation and loop of a genetic neural network. The goal of this genetic algorithm is too create a population that will output a value that is as high as possible (=`1`) when inputted `0`. Please note that this is just an example, and this problem is much easier to 'solve' by backpropagating.
 
 ```javascript
-// Create the evolutionary algorithm
-var GNN = new Evolution({
-  size: 50,
-  elitism: 5,
-  mutationRate: 0.05,
-  networkSize = [1,4,1],
-  mutationMethod: [Methods.Mutation.MODIFY_RANDOM_BIAS, Methods.Mutation.MODIFY_RANDOM_WEIGHT],
-  crossOverMethod: [Methods.Crossover.UNIFORM, Methods.Crossover.AVERAGE],
-  selectionMethod: [Methods.Selection.FITNESS_PROPORTIONATE],
-  fitnessFunction: function(network){
-     return Math.round(network.activate([0]) * 200);
-  }
-});
+  // Set up the NEAT algorithm
+  neat = new Neat(2, 1, fitnessFunction, {
+    mutation: [
+      Methods.Mutation.ADD_NODE,
+      Methods.Mutation.ADD_CONN,
+      Methods.Mutation.MOD_WEIGHT,
+      Methods.Mutation.MOD_BIAS,
+      Methods.Mutation.SUB_NODE,
+    ],
 
-// Loop the evolution process until a certain average score is reached
-var notFinished = true;;
-while(notFinished){
-  GNN.evaluate();
-  if(GNN.getAverage() > 190){
-    notFinished = false;
+  // Let's give it a fitness function
+  function fitnessFunction(genome){
+    var score = 0;
+
+    // XOR distance
+    score -= Methods.Cost.MSE([0], genome.activate([0, 0])) * 5000;
+    score -= Methods.Cost.MSE([1], genome.activate([0, 1])) * 5000;
+    score -= Methods.Cost.MSE([1], genome.activate([1, 0])) * 5000;
+    score -= Methods.Cost.MSE([0], genome.activate([1, 1])) * 5000;
+
+    // Size reduction
+    if(score <= -5000){
+      score -= Math.abs(6 - genome.nodes.length) * 1;
+      score -= Math.abs(5 - genome.connections.length) * 1;
+    }
+
+    return Math.round(score);
   }
 
-  GNN.select();
-  GNN.crossOver();
-  GNN.mutate();
-  GNN.replace();
-};
+  // Now loop the algorithm
+  function loop(){
+    neat.evolve();
+    var fittest = neat.getFittest();
+
+    if(fittest.score < -250 && neat.generation < 500){
+     setTimeout(loop, 100);
+    }
+
+  });
 ```
 
 If you want to know how to set up one of these algorithms yourself, feel free to take a look at the wiki pages! If you want to implement a genetic neural network algorithm, but don't know how, feel free to contact me at wagenaartje@protonmail.com!
