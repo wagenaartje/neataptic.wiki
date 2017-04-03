@@ -1,113 +1,51 @@
-Networks are basically an array of layers. They have an input layer, a number of hidden layers, and an output layer. Networks can project and gate connections, activate and propagate in the same fashion as [Layers](https://github.com/wagenaartje/gynaptic/wiki/Layers) do. Networks can also be optimized, extended, exported to JSON, converted to Workers or standalone Functions, and cloned.
+Networks are very easy to create. All you have to do is specify an `input` size and an `output` size.
 
-```js
-var inputLayer = new Layer(4);
-var hiddenLayer = new Layer(6);
-var outputLayer = new Layer(2);
-
-inputLayer.project(hiddenLayer);
-hiddenLayer.project(outputLayer);
-
-var myNetwork = new Network({
-  input: inputLayer,
-  hidden: [hiddenLayer],
-  output: outputLayer
-});
-```
-### project
-
-A network can project a connection to a neuron, layer or network. It can also gate a connection between two others networks in the same way [Layers](https://github.com/wagenaartje/gynaptic/wiki/Layers) do.
-You have to provide the network that you want to connect to and the connection type:
-
-```js
-myNetwork.project(otherNetwork, Methods.Connection.ALL_TO_ALL); 
-/* 	
-  All the neurons in myNetwork's output layer now project a connection
-  to all the neurons in otherNetwork's input layer.
-*/
+```javascript
+// Network with 2 input neurons and 1 output neuron
+var myNetwork = new Network(2, 1);
 ```
 
-There are three connection types:
-- `Methods.Connection.ALL_TO_ALL`: It connects every neuron from layer A, to every neuron in layer B. 
-- `Methods.Connection.ONE_TO_ONE`: It connects each neuron from layer A, to one neuron in layer B. Both layers must be the **same size** in order to work.
-- `Methods.Connection.ALL_TO_ELSE`: Useful only in self-connections. It connects every neuron from a layer to all the other neurons in that same layer, except with itself. If this connection type is used in a connection between different layers, it produces the same result as `ALL_TO_ALL`.
+Network properties:
 
-If not specified, the connection type is always `Methods.Connection.ALL_TO_ALL`.
-
-The method **project** returns a `LayerConnection` object, that can be gated by another network or layer.
-
-### gate
-
-A Network can gate a connection between two other Networks or Layers, or a Layers's self-connection.
-
-```js
-var connection = A.project(B);
-C.gate(connection, Layer.gateType.INPUT_GATE); // now C's output layer gates the connection between A's output layer and B's input layer (input gate)
-```
-
-There are three `gateType`'s:
-- Layer.gateType.INPUT_GATE: If network C is gating connections between network A and B, all the neurons from C's output layer gate all the input connections to B's input layer.
-
-- Layer.gateType.OUTPUT_GATE: If network C is gating connections between network A and B, all the neurons from C's output layer gate all the output connections from A's output layer.
-
-- Layer.gateType.ONE_TO_ONE: If network C is gating connections between network A and B, each neuron from C's output layer gates one connection from A's output layer to B's input layer. To use this kind of gateType, A's output layer, B's input layer and C's output layer must be the same size.
-
+Property | contains 
+-------- | --------
+input    | input size
+output   | output size
+nodes    | array of nodes
+connections | array of connections
 ### activate
+Activates the network. It will activate all the nodes in activation order and produce an output. 
 
-When a network is activated, an input must be provided to activate the input layer, then all the hidden layers are activated in order, and finally the output layer is activated and its activation is returned.
+``` javascript
+// Create a network
+var myNetwork = new Network(3, 2);
 
-```js
-// with inputsize 4 and outputsize 2
-myNetwork.activate([1,0,1,0]); // [0.5200553602396137, 0.4792707231811006]
+myNetwork.activate([0.8, 1, 0.21]); // gives: [0.49, 0.51]
 ```
 
 ### propagate
+This function allows you to teach the network. If you want to do more complex training, use the [Trainer](https://github.com/wagenaartje/neataptic/wiki/Trainer) object.
 
-You can provide a target value and a learning rate to a network and backpropagate the error from the output layer to all the hidden layers in reverse order until reaching the input layer. For example, this is how you train a network how to solve an XOR:
+```javascript
+var myNetwork = new Network(1,1);
 
-```js
-// create the network
-var inputLayer = new Layer(2);
-var hiddenLayer = new Layer(3);
-var outputLayer = new Layer(1);
+// This trains the network to function as a NOT gate
+for(var i = 0; i < 1000; i++){
+  network.activate([0]);  
+  network.propagate(0.2, [1]);
 
-inputLayer.project(hiddenLayer);
-hiddenLayer.project(outputLayer);
-
-var myNetwork = new Network({
-  input: inputLayer,
-  hidden: [hiddenLayer],
-  output: outputLayer
-});
-
-// train the network
-var learningRate = .3;
-for (var i = 0; i < 20000; i++)
-{
-  // 0,0 => 0
-  myNetwork.activate([0,0]);
-  myNetwork.propagate(learningRate, [0]);
-
-  // 0,1 => 1
-  myNetwork.activate([0,1]);
-  myNetwork.propagate(learningRate, [1]);
-
-  // 1,0 => 1
-  myNetwork.activate([1,0]);
-  myNetwork.propagate(learningRate, [1]);
-
-  // 1,1 => 0
-  myNetwork.activate([1,1]);
-  myNetwork.propagate(learningRate, [0]);
+  network.activate([1]); 
+  network.propagate(0.3, [0]);
 }
-
-
-// test the network
-myNetwork.activate([0,0]); // [0.015020775950893527]
-myNetwork.activate([0,1]); // [0.9815816381088985]
-myNetwork.activate([1,0]); // [0.9871822457132193]
-myNetwork.activate([1,1]); // [0.012950087641929467]
 ```
+
+The above example teaches the network to output `[1]` when input `[0]` is given and the other way around. Main usage:
+
+```javascript
+network.activate(input);
+network.propagate(learning_rate, desired_output);
+```
+
 
 ### merge
 The merge functions takes two networks, the output size of `network1` should be the same size as the input of `network2`. Merging will always be one to one to conserve the purpose of the networks. Usage:
@@ -120,49 +58,24 @@ var NOT = Architect.Perceptron(1,2,1); // assume this is a trained NOT
 var XNOR = Network.merge(XOR, NOT);
 ```
 
-### disconnect
-Disconnects ALL the neurons in the network (from each other), or from another node. The network won't be a network anymore if you use `disconnect()` without a node. Using `connect()` will spawn in new connections with new weights.
-
-```javascript
-var B = new Architect.Perceptron(2,4,2);
-myNetwork.project(B); // A and B now form a connection
-myNetwork.disconnect(B); // A and B are disconnected
-```
-
-If you want to disconnect a network completely, it will consist of loose layers afterwards:
-```javascript
-var B = new Neuron();
-var C = new Layer(4);
-myNetwork.project(B); // A projects to B
-myNetwork.project(C); // A projects to C
-myNetwork.disconnect(); // all connections are removed
-```
-
 ### connect
-Connects all the layers in a network with `ALL_TO_ALL` connection. 
+Connects two nodes in the network:
 
-### optimize
+```javascript
+myNetwork.connect(myNetwork.nodes[4], myNetwork.nodes[5]);
+```
 
-Networks get optimized automatically on the fly after its first activation, if you print in the console the `activate` or `propagate` methods of your Network instance after activating it, it will look something like this:
+### disconnect
+Disconnects two nodes in the network:
 
-```js
-function (input){
-  F[1] = input[0];
-  F[2] = input[1];
-  F[3] = input[2];
-  F[4] = input[3];
-  F[6] = F[7];
-  F[7] = F[8];
-  F[7] += F[1] * F[9];
-  F[7] += F[2] * F[10];
-  F[7] += F[3] * F[11];
-  F[7] += F[4] * F[12];
-  F[5] = (1 / (1 + Math.exp(-F[7])));
-  F[13] = F[5] * (1 - F[5]);
-  ...
- ```
+```javascript
+myNetwork.disconnect(myNetwork.nodes[4], myNetwork.nodes[5]);
+// now node 4 does not have an effect on the output of node 5 anymore 
+```
 
-This improves the performance of the network dramatically.
+### mutate
+
+Mutates the network. See [Methods/Mutation](https://github.com/wagenaartje/neataptic/wiki/Mutation).
 
 ### toJSON/fromJSON
 
@@ -173,151 +86,19 @@ var exported = myNetwork.toJSON();
 var imported = Network.fromJSON(exported);
 ```
 
-`imported` will be a new instance of `Network` that is an exact clone of `myNetwork`
+`imported` will be a new instance of `Network` that is an exact clone of `myNetwork`.
 
-### worker
 
-The network can be converted into a WebWorker. This feature doesn't work in node.js, and it's not supported on every browser (it must support Blob).
+### crossOver
 
-```js
-// training set
-var learningRate = .3;
-var trainingSet = [
-  {
-    input: [0,0],
-    output: [0]
-  },
-  {
-    input: [0,1],
-    output: [1]
-  },
-  {
-    input: [1,0],
-    output: [1]
-  },
-  {
-    input: [1,1],
-    output: [0]
-  },
-];
+Creates a new 'baby' network from two parent networks. Networks are not required to have the same size, however input and output size should be the same!
 
-// create a worker
-var myWorker = myNetwork.worker();
+```javascript
+// Initialise two parent networks
+var network1 = new Architect.Perceptron(2, 4, 3);
+var network2 = new Architect.Perceptron(2, 4, 5, 3);
 
-// activate the network
-function activateWorker(input)
-{
-  myWorker.postMessage({ 
-    action: "activate",
-    input: input,
-    memoryBuffer: myNetwork.optimized.memory
-  }, [myNetwork.optimized.memory.buffer]);
-}
-
-// backpropagate the network
-function propagateWorker(target){
-  myWorker.postMessage({ 
-    action: "propagate",
-    target: target,
-    rate: learningRate,
-    memoryBuffer: myNetwork.optimized.memory
-  }, [myNetwork.optimized.memory.buffer]);
-}
-
-// train the worker
-myWorker.onmessage = function(e){
-  // give control of the memory back to the network - this is mandatory!
-  myNetwork.optimized.ownership(e.data.memoryBuffer);
-
-  if (e.data.action == "propagate")
-  {
-    if (index >= 4)
-    {
-      index = 0;
-      iterations++;
-      if (iterations % 100 == 0)
-      {
-        var output00 = myNetwork.activate([0,0]);
-        var output01 = myNetwork.activate([0,1]);
-        var output10 = myNetwork.activate([1,0]);
-        var output11 = myNetwork.activate([1,1]);
-
-        console.log("0,0 => ", output00);
-	console.log("0,1 => ", output01);
-	console.log("1,0 => ", output10);
-	console.log("1,1 => ", output11, "\n");
-      }
-    }
-
-    activateWorker(trainingSet[index].input);
-  }
-
-  if (e.data.action == "activate")
-  {
-    propagateWorker(trainingSet[index].output);	
-    index++;
-  }
-}
-
-// kick it
-var index = 0;
-var iterations = 0;
-activateWorker(trainingSet[index].input);
+// Produce an offspring
+var network3 = Network.crossOver(network1, network2);
 ```
 
-### standalone
-
-The network can be exported to a single javascript Function. This can be useful when your network is already trained and you just need to use it, since the standalone functions is just one javascript function with an array and operations within, with no dependencies on Gynaptic or any other library.
-
-```js
-var standalone = myNetwork.standalone();
-
-myNetwork.activate([1,0,1,0]); 	// [0.5466397925108878, 0.5121246668637663]
-standalone([1,0,1,0]);	 // [0.5466397925108878, 0.5121246668637663]
-```
-
-### clone
-
-A network can be cloned to a completely new instance, with the same connections and traces.
-
-```js
-var clone = myNetwork.clone();
-
-myNetwork.activate([1,0,1,0]); 	// [0.5466397925108878, 0.5121246668637663]
-clone.activate([1,0,1,0]);	 // [0.5466397925108878, 0.5121246668637663]
-```
-
-### neurons
-
-The method `neurons()` returns an array with all the neurons in the network, in activation order.
-
-### connections
-
-Returns an object with all the connections of the layer.
-
-### set
-
-The method `set(layers)` receives an object with layers in the same format as the constructor of `Network` and sets them as the layers of the Network, this is useful when you are extending the `Network` class to create your own architectures.
-
-```js
-var inputLayer = new Layer(4);
-var hiddenLayer = new Layer(6);
-var outputLayer = new Layer(2);
-
-inputLayer.project(hiddenLayer);
-hiddenLayer.project(outputLayer);
-
-var myNetwork = new Network();
-
-myNetwork.set({
-  input: inputLayer,
-  hidden: [hiddenLayer],
-  output: outputLayer
-});
-```
-
-### clear
-
-The method `clear()` clears the networks contextual memory, while leaving the network's weights unmodified.
-
-This can be useful in LSTM's when the network needs to be activated with a new sequence of data that should not use context from previous activations.
