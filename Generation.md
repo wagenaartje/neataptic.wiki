@@ -1,3 +1,5 @@
+### Warning: not in use atm.
+
 [Generation](https://en.wikipedia.org/wiki/Genetic_algorithm#Initialization) is the creation of the initial pool of genomes. Generation is quite important, depending on your project. If you want to train an AI two decide between two values, you should create genomes which have two randomly selected 'turning points'. This pushes the learning process of the genetic algorithm in the right direction. 
 
 By default, randomly geneted neural networks have no turning point at all and always output the same value which is around 0.5. Generation methods optimize the _search space_.
