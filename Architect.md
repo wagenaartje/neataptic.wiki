@@ -23,7 +23,7 @@ And voila:
 
 ![Square](https://i.gyazo.com/16f43a9324236b0e79923aeb433b3734.png)
 
-Basically a square, but stretched out, right?
+Basically a square, but stretched out, right? The `construct()` function basically looks for nodes that have no input connections, and labels them as an input node. The same for output nodes: it looks for nodes without an output connection, and labels them as an output node!
 
 <hr>
 
