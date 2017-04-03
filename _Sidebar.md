@@ -1,24 +1,26 @@
-Genetics
+Main
 * [Home](https://github.com/wagenaartje/gynaptic/wiki)
-* [Generation](https://github.com/wagenaartje/gynaptic/wiki/Generation)
-* [Mutation](https://github.com/wagenaartje/gynaptic/wiki/Mutation)
-* [Selection](https://github.com/wagenaartje/gynaptic/wiki/Selection)
-* [Breeding](https://github.com/wagenaartje/gynaptic/wiki/Breeding)
-* [Evolution](https://github.com/wagenaartje/gynaptic/wiki/Evolution)
 
 <hr>
 
-Additionals
-* [Squashing](https://github.com/wagenaartje/gynaptic/wiki/Squashing)
+Methods
+* [Mutation](https://github.com/wagenaartje/neataptic/wiki/Mutation)
+* [Selection](https://github.com/wagenaartje/neataptic/wiki/Selection)
+* [Activation](https://github.com/wagenaartje/neataptic/wiki/Squashing)
+* [Cost](https://github.com/wagenaartje/neataptic/wiki/Cost)
+
+<hr>
+
+Genetic algorithm
+* [NEAT](https://github.com/wagenaartje/neataptic/wiki/NEAT)
 
 <hr>
 
 Neural architecture
-* [Architect](https://github.com/wagenaartje/gynaptic/wiki/Architect)
-* [Neurons](https://github.com/wagenaartje/gynaptic/wiki/Neurons)
-* [Layers](https://github.com/wagenaartje/gynaptic/wiki/Layers)
-* [Networks](https://github.com/wagenaartje/gynaptic/wiki/Networks)
-* [Brains](https://github.com/wagenaartje/gynaptic/wiki/Brain)
-* [Trainer](https://github.com/wagenaartje/gynaptic/wiki/Trainer)
+* [Architect](https://github.com/wagenaartje/neataptic/wiki/Architect)
+* [Trainer](https://github.com/wagenaartje/neataptic/wiki/Trainer)
+* [Network](https://github.com/wagenaartje/neataptic/wiki/Networks)
+* [Node](https://github.com/wagenaartje/neataptic/wiki/Nodes)
+* [Connection](https://github.com/wagenaartje/neataptic/wiki/Connection)
 
 ![](https://assets-cdn.github.com/images/modules/site/home-ill-projects.png?sn)
