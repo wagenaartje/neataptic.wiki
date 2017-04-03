@@ -1,8 +1,6 @@
-Next to Synaptic's built-in squashing functions, Gynaptic offers some more. Squashing functions determine what activation value neurons should get. Depending on your network's environment, choosing a suitable squashing function can have a positive impact on the learning ability of the network.
+Activation functions determine what activation value neurons should get. Depending on your network's environment, choosing a suitable activation function can have a positive impact on the learning ability of the network.
 
 # Methods
-
-Synaptic offers 5 methods:
 
 Name | Graph | Equation | Derivative
 ---- | ----- | -------- | ----------
@@ -11,11 +9,6 @@ TANH | ![](https://upload.wikimedia.org/wikipedia/commons/thumb/c/cb/Activation_
 RELU | ![](https://upload.wikimedia.org/wikipedia/commons/thumb/f/fe/Activation_rectified_linear.svg/120px-Activation_rectified_linear.svg.png)|![](https://wikimedia.org/api/rest_v1/media/math/render/svg/8d1e78eaf8445e3c1a9d48229abb921a61f30bad)|![](https://wikimedia.org/api/rest_v1/media/math/render/svg/29ee90b67c01654d3efba98c6fd13d21f75855f1)
 IDENTITY |![](https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Activation_identity.svg/120px-Activation_identity.svg.png) | ![](https://wikimedia.org/api/rest_v1/media/math/render/svg/f690285952308aa49e3c6aac892df31cad6d1b06) | ![](https://wikimedia.org/api/rest_v1/media/math/render/svg/1f82687d38aa641f513d166b138923a84d7aae86)
 HLIM | ![](https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/Activation_binary_step.svg/120px-Activation_binary_step.svg.png)|![](https://wikimedia.org/api/rest_v1/media/math/render/svg/57c710d836f45b21ac5314fc64f0a117c621cc3b)|![](https://wikimedia.org/api/rest_v1/media/math/render/svg/99761eb4566d128e38329db394513f3a0a8e78e5)
-
-Gynaptic offers 3 extra methods, more will be developed in the [future](https://en.wikipedia.org/wiki/Activation_function):
-
-Name | Graph | Equation | Derivative
----- | ----- | -------- | ----------
 SOFTSIGN | ![](https://upload.wikimedia.org/wikipedia/commons/3/38/Activation_softsign.png) | ![](https://wikimedia.org/api/rest_v1/media/math/render/svg/4735c7d34e544299cbbfdb4f388391627f186658) | ![](https://wikimedia.org/api/rest_v1/media/math/render/svg/b5745ed0c96af00d5196d508712fb0fc52256cd2)
 SINUSOID | ![](https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Activation_sinusoid.svg/120px-Activation_sinusoid.svg.png) | ![](https://wikimedia.org/api/rest_v1/media/math/render/svg/5fb1266b7f7718442e31e45eef3d81bef6a8b9af) | ![](https://wikimedia.org/api/rest_v1/media/math/render/svg/8cba0d31b2482c08dda6ec9adfd04fa7e3d9372f)
 GAUSSIAN | ![](https://upload.wikimedia.org/wikipedia/commons/thumb/f/fe/Activation_gaussian.svg/120px-Activation_gaussian.svg.png) | ![](https://wikimedia.org/api/rest_v1/media/math/render/svg/1bed0b77b34cab03996deb42d464becab2f05636) | ![](https://wikimedia.org/api/rest_v1/media/math/render/svg/70a7b3d396a5e9e1fc5395a0017733abba868169)
@@ -24,8 +17,11 @@ GAUSSIAN | ![](https://upload.wikimedia.org/wikipedia/commons/thumb/f/fe/Activat
 By default, a neuron uses a [Logistic Sigmoid](http://en.wikipedia.org/wiki/Logistic_function) as its squashing/activation function. You can change that property the following way:
 
 ```javascript
-var A = new Neuron();
-A.squash = Methods.Squash.TANH;
+var A = new Node();
+A.squash = Methods.Activation.<ACTIVATION_FUNCTION>;
+
+// eg.
+A.squash = Methods.Activation.SINUSOID;
 ```
 
 
