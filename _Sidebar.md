@@ -6,7 +6,7 @@ Main
 Methods
 * [Mutation](https://github.com/wagenaartje/neataptic/wiki/Mutation)
 * [Selection](https://github.com/wagenaartje/neataptic/wiki/Selection)
-* [Activation](https://github.com/wagenaartje/neataptic/wiki/Squashing)
+* [Activation]https://github.com/wagenaartje/neataptic/wiki/Activation
 * [Cost](https://github.com/wagenaartje/neataptic/wiki/Cost)
 
 <hr>
