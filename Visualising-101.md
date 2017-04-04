@@ -75,5 +75,7 @@ var network = Architect.Construct(nodes);
 drawGraph(network.graph(1000, 1000), '.draw');
 ```
 
-More coming soon!
+See a working example [here](https://jsfiddle.net/ch8s9d3e/1/)!
+
+
 
