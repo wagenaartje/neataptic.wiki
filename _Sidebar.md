@@ -1,7 +1,7 @@
 Main
 * [Home](https://github.com/wagenaartje/gynaptic/wiki)
 * [Graph](https://github.com/wagenaartje/gynaptic/wiki/Graph)
-* [Neataptic 101](https://github.com/wagenaartje/gynaptic/wiki/Visualising-101)
+* [Visualising 101](https://github.com/wagenaartje/gynaptic/wiki/Visualising-101)
 
 <hr>
 
