@@ -20,7 +20,8 @@ This is an example of the creation and loop of a genetic neural network. The goa
       Methods.Mutation.MOD_WEIGHT,
       Methods.Mutation.MOD_BIAS,
       Methods.Mutation.SUB_NODE,
-    ],
+    ]
+  }
 
   // Let's give it a fitness function
   function fitnessFunction(genome){
