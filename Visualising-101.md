@@ -23,9 +23,9 @@ Create a html file. Copy and paste this template if you want:
     <script src="http://d3js.org/d3.v3.min.js"></script>
     <script src="http://marvl.infotech.monash.edu/webcola/cola.v3.min.js"></script>
 
-    <script src="https://cdn.rawgit.com/wagenaartje/neataptic/0fe30083/dist/neataptic.js"></script>
-    <script src="https://cdn.rawgit.com/wagenaartje/neataptic/7f568804/graph/graph.js"></script>
-    <link rel="stylesheet" type="text/css" href="https://cdn.rawgit.com/wagenaartje/neataptic/7ed365cd/graph/graph.css">
+    <script src="https://rawgit.com/wagenaartje/neataptic/master/dist/neataptic.js"></script>
+    <script src="https://rawgit.com/wagenaartje/neataptic/master/graph/graph.js"></script>
+    <link rel="stylesheet" type="text/css" href="https://rawgit.com/wagenaartje/neataptic/master/graph/graph.css">
   </head>
   <body>
     <div class="container">
