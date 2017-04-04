@@ -25,6 +25,7 @@ Create a html file. Copy and paste this template if you want:
 
     <script src="https://cdn.rawgit.com/wagenaartje/neataptic/0fe30083/dist/neataptic.js"></script>
     <script src="https://cdn.rawgit.com/wagenaartje/neataptic/7f568804/graph/graph.js"></script>
+    <link rel="stylesheet" type="text/css" href="https://cdn.rawgit.com/wagenaartje/neataptic/7ed365cd/graph/graph.css">
   </head>
   <body>
     <div class="container">
