@@ -25,8 +25,6 @@ Create a html file. Copy and paste this template if you want:
 
     <script src="https://cdn.rawgit.com/wagenaartje/neataptic/0fe30083/dist/neataptic.js"></script>
     <script src="https://cdn.rawgit.com/wagenaartje/neataptic/7f568804/graph/graph.js"></script>
-
-    <script src="yourscript.js"></script>
   </head>
   <body>
     <div class="container">
@@ -34,6 +32,7 @@ Create a html file. Copy and paste this template if you want:
         <svg class="draw" width="1000px" height="1000px"/>
       </div>
     </div>
+    <script src="yourscript.js"></script>
   </body>
 </html>
 ```
@@ -48,9 +47,32 @@ var network = Architect.Random(2, 20, 2, 2);
 var network = Architect.Perceptron(2, 10, 10, 2);
 ```
 
+Or if you want to be more advanced, construct your own:
 ```javascript
-var network = Architect.Random(2, 20, 2, 2);
+var A = new Node();
+var B = new Node();
+var C = new Node();
+var D = new Node();
+var E = new Node();
+var F = new Node();
+
+var nodes = [A, B, C, D, E, F];
+
+for(var i = 0; i < nodes.length-1; i++){
+  node = nodes[i];
+  for(var j = 0; j < 2; j++){
+    var connectTo = nodes[Math.floor(Math.random() * (nodes.length - i) + i)]; 
+    node.connect(connectTo);
+  }
+}
+
+var network = Architect.Construct(nodes);
 ```
 
-More comign soon!
+**Step 4** Retrieve data and draw a graph
+```javascript
+drawGraph(network.graph(1000, 8000), '.draw');
+```
+
+More coming soon!
 
