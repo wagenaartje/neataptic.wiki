@@ -72,7 +72,7 @@ var network = Architect.Construct(nodes);
 
 **Step 4** Retrieve data and draw a graph
 ```javascript
-drawGraph(network.graph(1000, 8000), '.draw');
+drawGraph(network.graph(1000, 800), '.draw');
 ```
 
 More coming soon!
