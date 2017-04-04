@@ -20,7 +20,7 @@ Create a html file. Copy and paste this template if you want:
 ```html
 <html>
   <head>
-    <script src="http://d3js.org/d3.v3.min.jss"></script>
+    <script src="http://d3js.org/d3.v3.min.js"></script>
     <script src="http://marvl.infotech.monash.edu/webcola/cola.v3.min.js"></script>
 
     <script src="https://cdn.rawgit.com/wagenaartje/neataptic/0fe30083/dist/neataptic.js"></script>
