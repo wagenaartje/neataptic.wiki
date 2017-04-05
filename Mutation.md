@@ -23,3 +23,12 @@ myNetwork.mutate(Methods.Mutation.<MUTATION_METHOD>);
 // eg.
 myNetwork.mutate(Methods.Mutation.ADD_NODE);
 ```
+
+And some on them on nodes (`MOD_BIAS` and `MOD_ACTIVATION`):
+
+```javascript
+myNode.mutate(Methods.Mutation.<MUTATION_METHOD>);
+
+// eg.
+myNode.mutate(Methods.Mutation.MOD_BIAS);
+```
