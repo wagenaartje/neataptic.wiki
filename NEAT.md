@@ -101,5 +101,9 @@ Sorts the entire population by score. Should not be called manually.
 #### getFittest()
 Returns the fittest genome (highest score) of the current generation
 
+#### getAverage()
+
+Returns the average fitness of the current population
+
 #### getParent()
 Returns a parent selected using one of the selection methods provided. Should be called after evaluation. Should not be called manually.
