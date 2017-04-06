@@ -44,7 +44,7 @@ var myPerceptron = new Architect.Perceptron(2,3,1);
 And this is a deep multilayer perceptron with 2 neurons in the input layer, 4 hidden layers with 10 neurons each, and 1 neuron in the output layer
 
 ```javascript
-var myPerceptron = new Architect.Perceptron(2, 10, 10, 10, 10, 1);
+var myPerceptron = Architect.Perceptron(2, 10, 10, 10, 10, 1);
 ```
 
 ## Random
@@ -62,7 +62,7 @@ Architect.Random(input_size, hidden_size, output_size, ratio);
 For example:
 
 ```javascript
-network = new Architect.Random(1, 20, 2, 1);
+network = Architect.Random(1, 20, 2, 1);
 drawGraph(parent1.graph(1000, 800), '.svg');
 ```
 
