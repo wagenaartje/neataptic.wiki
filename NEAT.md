@@ -43,7 +43,7 @@ The built-in NEAT class allows you create evolutionary algorithms with just a fe
      setTimeout(loop, 100);
     }
 
-  });
+  };
 ```
 
 ## Options
