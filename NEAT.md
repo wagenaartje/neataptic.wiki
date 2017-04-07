@@ -28,6 +28,9 @@ The built-in NEAT class allows you create evolutionary algorithms with just a fe
       score -= Math.abs(5 - genome.connections.length) * 1;
     }
 
+    score -= genome.nodes.length + genome.connections.length * (-5000/score);
+    if(!isFinite(score)) score = 0;
+
     return Math.round(score);
   }
 
