@@ -42,7 +42,7 @@ trainer.train(trainingSet,{
 	error: .005,
 	shuffle: true,
 	log: 1000,
-	cost: Trainer.cost.CROSS_ENTROPY
+	cost: Methods.Cost.CROSS_ENTROPY
 });
 ```
 
