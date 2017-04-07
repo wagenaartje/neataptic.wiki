@@ -39,6 +39,9 @@ This is an example of the creation and loop of a genetic neural network. The goa
       score -= Math.abs(5 - genome.connections.length) * 1;
     }
 
+    score -= genome.nodes.length + genome.connections.length * (-5000/score);
+    if(!isFinite(score)) score = 0;
+
     return Math.round(score);
   }
 
