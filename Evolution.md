@@ -1,6 +1,6 @@
 The `Evolution` function lets you create your own genetic neural network algorithm with just a few lines of code. The function is highly configurable allowing you to adapt it to any situation. Nearly all options have a default setting, except for the `fitnessFunction`, which you have to write yourself. The main idea of the `Evolution` class comes from the [NEAT](http://nn.cs.utexas.edu/downloads/papers/stanley.gecco02_1.pdf) paper.
 
-Visit [https://wagenaartje.github.io/gynaptic/](https://wagenaartje.github.io/gynaptic/) for a running example.
+Visit [https://wagenaartje.github.io/neataptic/](https://wagenaartje.github.io/gynaptic/) for a running example.
 
 ### Main usage
 
