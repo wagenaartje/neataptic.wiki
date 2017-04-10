@@ -71,6 +71,9 @@ Sets the allwed crososver methods used in the evolutionary process. Must be an a
 #### mutationRate
 Sets the mutation rate. If set to `0.3`, 30% of the new population will be mutated. Default is `0.3`.
 
+#### mutationAmount
+If mutation occurs (`randomNumber < mutationRate`), sets the amount of times a mutation method will be applied to the network
+
 #### network
 If you want to start the algorithm from a specific network, specify your network here.
 
