@@ -18,7 +18,7 @@ config: {
   iterations: 50, // the amount of iterations to train the turning points
   shuffle: true, // shuffle the training data
   error: 0.0001, // aim of error rate
-  cost: Trainer.cost.MSE // training cost
+  cost: Methods.Cost.MSE // training cost
 }
 ```
 
