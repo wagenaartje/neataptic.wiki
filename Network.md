@@ -14,6 +14,83 @@ output   | output size
 nodes    | array of nodes
 connections | array of connections
 
+## train
+The train method allows you to train your network with given parameters. It also has an option for [cross-validation](https://en.wikipedia.org/wiki/Cross-validation_(statistics)).
+
+```javascript
+myNetwork.train(set, options)
+```
+
+Where set is an error containing objects in the following way: `{ input: [input(s)], output: [output(s)] }. So for example, this is how you would train an XOR:
+
+```javascript
+var network = new Architect.Perceptron(2,4,1);
+
+// Train the XOR gate
+network.train([{ input: [0,0], output: [0] },
+               { input: [0,1], output: [1] },
+               { input: [1,0], output: [1] },
+               { input: [1,1], output: [0] }]);
+
+network.activate([0,1]); // 0.9824...
+```
+
+However, options allow you to finetune the training process:
+
+* **log**. If set to `n`, will output every `n` iterations (`log : 1` will log every iteration)
+* **error**. The target error to reach, once the network falls below this error, the process is stopped. Default: `0.005`
+* **cost**. The cost function to use. See [cost methods](https://github.com/wagenaartje/neataptic/wiki/Cost). Default: `Methods.Cost.MSE`
+* **rate**. Sets the learning rate of the backpropagation process. Default: `0.3`.
+* **shuffle**. When set to `true`, will shuffle the training data every iteration. A good option to use if your network is performing less in cross validation than in the real training set. Default: `false`
+* **iterations**. Sets the amount of iterations the process will maximally run, even when the target error has not been reached. Default: `NaN`
+
+So this setup will train until the error of `0.0001` is reached or if the iterations hit `1000`. It will log the status every iteration as well. The rate has been lowered to `0.2`.
+
+```javascript
+var network = new Architect.Perceptron(2,4,1);
+
+// Train the XNOR gate
+network.train([
+                { input: [0,0], output: [1] },
+                { input: [0,1], output: [0] },
+                { input: [1,0], output: [0] },
+                { input: [1,1], output: [1] }
+              ],
+              {
+                 log: 1,
+                 iterations: 1000,
+                 error: 0.0001,
+                 rate: 0.2
+              });
+
+```
+
+The last option is the **crossValidate** option, which will validate if the network also performs well enough on a non-trained part of the given set. Options:
+
+* **crossValidate.testSize** sets the amount of test cases that should be assigned to cross validation. If set to `0.4`, 40% of the given set will be used for cross validation.
+* **crossValidate.testError** sets the target error of the validation set.
+
+So an example of cross validation would be:
+
+```javascript
+var network = new Architect.Perceptron(2,4,1);
+
+// Train the XNOR gate
+network.train([
+                { input: [0,0], output: [1] },
+                { input: [0,1], output: [0] },
+                { input: [1,0], output: [0] },
+                { input: [1,1], output: [1] }
+              ],
+              { crossValidate : {
+                                  testSize: 0.4, 
+                                  testError: 0.02
+                                 }
+              });
+```
+
+PS: don't use cross validation for small sets, this is just an example!
+
 ## activate
 Activates the network. It will activate all the nodes in activation order and produce an output. 
 
@@ -25,7 +102,7 @@ myNetwork.activate([0.8, 1, 0.21]); // gives: [0.49, 0.51]
 ```
 
 ## propagate
-This function allows you to teach the network. If you want to do more complex training, use the [Trainer](https://github.com/wagenaartje/neataptic/wiki/Trainer) object.
+This function allows you to teach the network. If you want to do more complex training, use the `network.train()` function.
 
 ```javascript
 var myNetwork = new Network(1,1);
@@ -46,7 +123,6 @@ The above example teaches the network to output `[1]` when input `[0]` is given 
 network.activate(input);
 network.propagate(learning_rate, desired_output);
 ```
-
 
 ## merge
 The merge functions takes two networks, the output size of `network1` should be the same size as the input of `network2`. Merging will always be one to one to conserve the purpose of the networks. Usage:
