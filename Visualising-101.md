@@ -9,7 +9,6 @@ var Neat = neataptic.Neat;
 var Network = neataptic.Network;
 var Methods = neataptic.Methods;
 var Architect = neataptic.Architect;
-var Trainer = neataptic.Trainer;
 ```
 
 This makes the whole developing a whole lot easier
