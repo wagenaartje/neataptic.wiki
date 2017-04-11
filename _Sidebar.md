@@ -20,7 +20,6 @@ Genetic algorithm
 
 Neural architecture
 * [Architect](https://github.com/wagenaartje/neataptic/wiki/Architect)
-* [Trainer](https://github.com/wagenaartje/neataptic/wiki/Trainer)
 * [Network](https://github.com/wagenaartje/neataptic/wiki/Network)
 * [Node](https://github.com/wagenaartje/neataptic/wiki/Node)
 * [Connection](https://github.com/wagenaartje/neataptic/wiki/Connection)
