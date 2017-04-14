@@ -13,6 +13,8 @@ squash   | activation function
 type    | 'input', 'hidden' or 'output', should not be used manually
 activation | activation value
 connections | dictionary of in and out connections
+old | stores the previous activation
+state | stores the state (before being squashed)
 
 ## activate
 Actives the node. Calculates the state from all the input connections, adds the bias, and 'squashes' it.
