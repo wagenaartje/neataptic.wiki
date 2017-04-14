@@ -2,3 +2,9 @@ Gating is quite the interesting: it makes the weights in networks more dynamic, 
 
 There are 3 gating methods:
 
+* **Methods.Gating.OUTPUT** every node in the gating group will gate (at least) 1 node in the emitting group and all its connections to the other, receiving group
+* **Methods.Gating.INPUT** every node in the gating group will gate (at least) 1 node in the receiving group and all its connections from the other, emitting group
+* **Methods.Gating.SELF** every node in the gating group will gate (at least) 1 self connection in the emitting/recieving group
+
+
+
