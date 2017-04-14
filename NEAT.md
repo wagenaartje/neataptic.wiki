@@ -46,6 +46,8 @@ The built-in NEAT class allows you create evolutionary algorithms with just a fe
   };
 ```
 
+<i> Please note that the built-in NEAT genetic algorithm does not support gated- and selfconnections yet </i>
+
 ## Options
 The constructor comes with various options. The constructor works as follows:
 
