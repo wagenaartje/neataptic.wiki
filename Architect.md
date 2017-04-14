@@ -23,7 +23,25 @@ And voila, basically a square, but stretched out, right?
 
 ![Square](https://i.gyazo.com/16f43a9324236b0e79923aeb433b3734.png)
 
-The `construct()` function looks for nodes that have no input connections, and labels them as an input node. The same for output nodes: it looks for nodes without an output connection, and labels them as an output node!
+The `construct()` function looks for nodes that have no input connections, and labels them as an input node. The same for output nodes: it looks for nodes without an output connection (and gating connection), and labels them as an output node!
+
+**You can also create networks with groups!** This speeds up the creation process and saves lines of code.
+
+```javascript
+// Initialise groups of nodes
+var A = new Group(4);
+var B = new Group(2);
+var C = new Group(6);
+
+// Create connections between the groups
+A.connect(B);
+A.connect(C);
+B.connect(C);
+
+// Construct a network
+var network = Architect.Construct([A, B, C, D]);
+```
+
 
 <hr>
 
