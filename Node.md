@@ -51,12 +51,17 @@ B.activate(); // 0.006540565760853365
 ```
 
 ## connect
-A node can project a connection to another node (i.e. connect node A with node B). Here is how it's done:
+A node can project a connection to another node or group (i.e. connect node A with node B). Here is how it's done:
 
 ```javascript
 var A = new Node();
 var B = new Node();
 A.connect(B); // A now projects a connection to B
+
+// But you can also connect nodes to groups
+var C = new Group(4);
+
+B.connect(C); // B now projects a connection to all nodes in C
 ```
 
 A neuron can also connect to itself, creating a selfconnection:
