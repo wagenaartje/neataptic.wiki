@@ -8,6 +8,7 @@ Main
 Neural architecture
 * [Architect](https://github.com/wagenaartje/neataptic/wiki/Architect)
 * [Network](https://github.com/wagenaartje/neataptic/wiki/Network)
+* [Group](https://github.com/wagenaartje/neataptic/wiki/Group)
 * [Node](https://github.com/wagenaartje/neataptic/wiki/Node)
 * [Connection](https://github.com/wagenaartje/neataptic/wiki/Connection)
 
