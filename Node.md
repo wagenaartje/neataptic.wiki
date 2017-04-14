@@ -81,6 +81,22 @@ B.connect(A); // B now projects a connection to A
 A.disconnect(B, true); // or B.disconnect(A, true)
 ```
 
+## gate
+Neurons can gate connections. This means that the activation value of a neuron has influence on the value transported through a connection. You can either give an array of connections or just a connection as an argument.
+
+```javascript
+var A = new Node();
+var B = new Node();
+var C = new Node();
+
+var connections = A.connect(B);
+
+// Now gate the connection(s)
+C.gate(connections);
+```
+
+Now the weight of the connection from A to B will always be multiplied by the activation of node C.
+
 ## isProjectingTo
 Checks if the node is projecting a connection to another neuron.
 
