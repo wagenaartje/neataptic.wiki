@@ -10,6 +10,7 @@ Methods
 * [Selection](https://github.com/wagenaartje/neataptic/wiki/Selection)
 * [Activation](https://github.com/wagenaartje/neataptic/wiki/Activation)
 * [Cost](https://github.com/wagenaartje/neataptic/wiki/Cost)
+* [Connection](https://github.com/wagenaartje/neataptic/wiki/Connection)
 
 <hr>
 
