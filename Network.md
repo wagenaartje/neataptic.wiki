@@ -160,6 +160,15 @@ myNetwork.disconnect(myNetwork.nodes[4], myNetwork.nodes[5]);
 // now node 4 does not have an effect on the output of node 5 anymore 
 ```
 
+## gate
+Makes a network node gate a connection:
+
+```javascript
+myNetwork.gate(myNetwork.nodes[1], myNetwork.connections[5]
+```
+
+Not the weight of connection 5 is multiplied with the activation of node 1!
+
 ## mutate
 
 Mutates the network. See [Methods/Mutation](https://github.com/wagenaartje/neataptic/wiki/Mutation).
