@@ -59,6 +59,13 @@ var B = new Node();
 A.connect(B); // A now projects a connection to B
 ```
 
+A neuron can also connect to itself, creating a selfconnection:
+
+```javascript
+var A = new Node();
+A.connect(A); // A now connects to itself
+```
+
 ## disconnect
 Removes the projected connection from this node to the given node.
 
