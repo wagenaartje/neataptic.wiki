@@ -5,6 +5,13 @@ Networks are very easy to create. All you have to do is specify an `input` size 
 var myNetwork = new Network(2, 1);
 ```
 
+And if you want to create a layered network, use:
+
+```javascript
+// Network with 3 input neurons, 2 hidden layers with 2 hidden neurons each and 4 output neurons
+var myNetwork = new Architect.Perceptron(3, 2, 2, 4);
+```
+
 Network properties:
 
 Property | contains 
@@ -13,6 +20,9 @@ input    | input size
 output   | output size
 nodes    | array of nodes
 connections | array of connections
+gates | array of gated connections
+selfconns | array of activated self connections
+
 
 ## train
 The train method allows you to train your network with given parameters. It also has an option for [cross-validation](https://en.wikipedia.org/wiki/Cross-validation_(statistics)).
