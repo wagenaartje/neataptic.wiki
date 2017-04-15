@@ -2,17 +2,26 @@
 
 # Methods
 
-At the moment, there are 7 built-in mutation methods:
+At the moment, there are 7 built-in mutation methods (all for networks):
 
 Name | Action | 
 ---- | ------ | 
-ADD_NODE | Adds a node to a network
-SUB_NODE | Substracts a node from a network
+ADD_NODE | Adds a node
+SUB_NODE | Removes node
 ADD_CONN | Adds a connection between two nodes
 SUB_CONN | Removes a connection between two nodes
 MOD_WEIGHT | Modifies the weight of a connection
 MOD_BIAS | Modifies the bias of a node
 MOD_ACTIVATION | Modifies the activation function of a node
+ADD_SELF_CONN | Adds a self-connection to a node
+SUB_SELF_CONN | Removes a self-connection from a node
+ADD_GATE | Makes a node gate a connection
+SUB_GATE | Removes a gate from a connection
+ADD_BACK_CONN | Adds a recurrent connection
+SUB_BACK_CONN | Removes a recurrent connection
+
+<i>Warning! Mutating a network with any of the last 6 mutation methods will make the network infertile :wink: (for crossover)</i>
+
 
 # Usage
 All of these mutation functions can be executed on any kind of network:
