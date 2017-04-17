@@ -20,9 +20,6 @@ SUB_GATE | Removes a gate from a connection
 ADD_BACK_CONN | Adds a recurrent connection
 SUB_BACK_CONN | Removes a recurrent connection
 
-<i>Warning! Mutating a network with any of the last 6 mutation methods will make the network infertile :wink: (for crossover)</i>
-
-
 # Usage
 All of these mutation functions can be executed on any kind of network:
 
