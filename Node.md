@@ -111,6 +111,23 @@ C.gate(connections);
 
 Now the weight of the connection from A to B will always be multiplied by the activation of node C.
 
+## ungate
+You can also remove a gate from a connection.
+
+```javascript
+var A = new Node();
+var B = new Node();
+var C = new Node();
+
+var connections = A.connect(B);
+
+// Now gate the connection(s)
+C.gate(connections);
+
+// Now ungate those connections
+C.ungate(connections);
+```
+
 ## isProjectingTo
 Checks if the node is projecting a connection to another neuron.
 
