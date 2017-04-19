@@ -152,6 +152,15 @@ Connects two nodes in the network:
 myNetwork.connect(myNetwork.nodes[4], myNetwork.nodes[5]);
 ```
 
+## remove
+Removes a node from a network, all its connections will be redirected. If it gates a connection, the gate will be removed.
+
+```javascript
+myNetwork = new Architect.Perceptron(1,4,1);
+
+// Remove a node
+myNetwork.remove(myNetwork.nodes[2]);
+```
 ## disconnect
 Disconnects two nodes in the network:
 
@@ -168,6 +177,19 @@ myNetwork.gate(myNetwork.nodes[1], myNetwork.connections[5]
 ```
 
 Not the weight of connection 5 is multiplied with the activation of node 1!
+
+## ungate
+Removes a gate from a connection:
+
+```javascript
+myNetwork = new Architect.Perceptron(1, 4, 2);
+
+// Gate a connection
+myNetwork.gate(myNetwork.nodes[2], myNetwork.connections[5]);
+
+// Remove the gate from the connection
+myNetwork.ungate(myNetwork.connections[5]);
+```
 
 ## mutate
 
