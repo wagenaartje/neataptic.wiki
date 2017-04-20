@@ -13,10 +13,10 @@ SUB_CONN | Removes a connection between two nodes
 MOD_WEIGHT | Modifies the weight of a connection
 MOD_BIAS | Modifies the bias of a node
 MOD_ACTIVATION | Modifies the activation function of a node
-ADD_SELF_CONN | Adds a self-connection to a node :warning:
+ADD_SELF_CONN | Adds a self-connection to a node
 SUB_SELF_CONN | Removes a self-connection from a node
 ADD_GATE | Makes a node gate a connection
-SUB_GATE | Removes a gate from a connection :warning:
+SUB_GATE | Removes a gate from a connection
 ADD_BACK_CONN | Adds a recurrent connection
 SUB_BACK_CONN | Removes a recurrent connection
 
