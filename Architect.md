@@ -1,3 +1,5 @@
+> :warning: You may encounter log warnings, to turn this off, add `Config.warnings = false;` to your script!
+
 You can construct networks designed entirely by your own with the following function:
 
 ## Construct
