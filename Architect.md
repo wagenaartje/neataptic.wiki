@@ -80,10 +80,23 @@ var myLSTM = new Architect.LSTM(2,6,1);
 Also you can set many layers of memory blocks:
 
 ```javascript
-var myLSTM = new Architect.LSTM(2,4,4,4,1);
+var myLSTM = new Architect.LSTM(2, 4, 4, 4, 1);
 ```
 
 That LSTM network has 3 memory block assemblies, with 4 memory cells each, and their own input gates, memory cells, forget gates and output gates.
+
+You can pass options if desired like so:
+
+```javascript
+var options = {
+  memoryToMemory: false,      // default is false
+  outputToMemory: false,      // default is false
+  outputToGates: false,       // default is false
+  inputToOutput: true         // default is true
+};
+
+var myLSTM = new Architect.LSTM(2, 4, 4, 4, 1, options);
+```
 
 ## Random
 This is similar to a liquid state machine network. However, gating connections has not yet been integrated.
