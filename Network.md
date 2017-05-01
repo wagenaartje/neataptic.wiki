@@ -220,3 +220,12 @@ var network2 = new Architect.Perceptron(2, 4, 5, 3);
 var network3 = Network.crossOver(network1, network2);
 ```
 
+## set
+Sets the properties of all nodes in the network to the given values, e.g.:
+
+```javascript
+var network = new Architect.Random(4, 4, 1);
+
+// All nodes in 'network' now have a bias of 1
+network.set({bias: 1});
+```
