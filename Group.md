@@ -67,7 +67,7 @@ C.gate(connections, Methods.Gating.INPUT);
 ```
 
 ## set
-Sets the values of all nodes to the given values, e.g.:
+Sets the values of all nodes in the group to the given values, e.g.:
 
 ```javascript
 var group = new Group(4);
