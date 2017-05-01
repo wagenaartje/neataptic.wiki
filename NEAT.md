@@ -118,3 +118,9 @@ Returns the average fitness of the current population
 
 #### getParent()
 Returns a parent selected using one of the selection methods provided. Should be called after evaluation. Should not be called manually.
+
+#### export()
+Exports the current population of the set up algorithm to a list containing json objects of the networks. Can be used later with `import(json)` to reload the population
+
+#### import(json)
+Imports population from a json. Must be an array of networks that have converted to json (with `myNetwork.toJSON()`)
