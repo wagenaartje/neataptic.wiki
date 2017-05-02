@@ -96,3 +96,6 @@ B.connect(A);
 // Disconnect from both sides
 A.disconnect(B, true);
 ```
+
+## clear
+Clears the context of the group. Useful for predicting timeseries with LSTM's.
