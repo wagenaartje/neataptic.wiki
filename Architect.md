@@ -100,6 +100,8 @@ var options = {
 var myLSTM = new Architect.LSTM(2, 4, 4, 4, 1, options);
 ```
 
+While training sequences or timeseries prediction to a LSTM, make sure you set the `clear` option to true while training.
+
 ## Random
 This is similar to a liquid state machine network. However, gating connections has not yet been integrated.
 
