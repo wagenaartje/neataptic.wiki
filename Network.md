@@ -53,6 +53,7 @@ However, options allow you to finetune the training process:
 * **rate**. Sets the learning rate of the backpropagation process. Default: `0.3`.
 * **shuffle**. When set to `true`, will shuffle the training data every iteration. A good option to use if your network is performing less in cross validation than in the real training set. Default: `false`
 * **iterations**. Sets the amount of iterations the process will maximally run, even when the target error has not been reached. Default: `NaN`
+* **clear**. If set to `true`, will clear the network after every activation. This is useful for training LSTM's, more importantly for timeseries prediction. Default: `false`
 
 So this setup will train until the error of `0.0001` is reached or if the iterations hit `1000`. It will log the status every iteration as well. The rate has been lowered to `0.2`.
 
