@@ -229,3 +229,6 @@ var network = new Architect.Random(4, 4, 1);
 // All nodes in 'network' now have a bias of 1
 network.set({bias: 1});
 ```
+
+## clear
+Clears the context of the network. Useful for predicting timeseries with LSTM's. `clear()` has little to no effecton regular NN, use on RNN's!
