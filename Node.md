@@ -165,3 +165,6 @@ var imported = Network.fromJSON(exported);
 ```
 
 imported will be a new instance of Node that is an exact clone of myNode.
+
+## clear
+Clears the context of the node. Useful for predicting timeseries with LSTM's.
