@@ -38,3 +38,6 @@ myNode.mutate(Methods.Mutation.<MUTATION_METHOD>);
 // eg.
 myNode.mutate(Methods.Mutation.MOD_BIAS);
 ```
+
+# Config
+Some methods are configurable! Check out the methods/mutation.js file and take a look.
