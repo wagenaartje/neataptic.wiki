@@ -100,7 +100,7 @@ var options = {
 var myLSTM = new Architect.LSTM(2, 4, 4, 4, 1, options);
 ```
 
-While training sequences or timeseries prediction to a LSTM, make sure you set the `clear` option to true while training.
+While training sequences or timeseries prediction to a LSTM, make sure you set the `clear` option to true while training. [See an example of sequence prediction here.](https://jsfiddle.net/9t2787k5/4/)
 
 ## Random
 This is similar to a liquid state machine network. 
