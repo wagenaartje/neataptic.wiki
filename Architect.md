@@ -103,26 +103,36 @@ var myLSTM = new Architect.LSTM(2, 4, 4, 4, 1, options);
 While training sequences or timeseries prediction to a LSTM, make sure you set the `clear` option to true while training.
 
 ## Random
-This is similar to a liquid state machine network. However, gating connections has not yet been integrated.
+This is similar to a liquid state machine network. 
 
 ```javascript
-Architect.Random(input_size, hidden_size, output_size, ratio);
+Architect.Random(input_size, hidden_size, output_size, options);
 ```
 
-`input_size` : amount of input nodes
-`hidden_size` : amount of nodes inbetween input and output
-`output_size` : amount of output nodes
-`ratio` : amount of connections with respect to hidden_size (connection amount: hidden_size * ratio)
+* `input_size` : amount of input nodes
+* `hidden_size` : amount of nodes inbetween input and output
+* `output_size` : amount of output nodes
+
+Options:
+* `connections` : amount of connections (default is `2 * hidden_size`)
+* `backconnections` : amount of recurrent connections (default is `0`)
+* `selfconnections` : amount of selfconnections (default is `0`)
+* `gates` : amount of gates (default is `0`)
 
 For example:
 
 ```javascript
-network = Architect.Random(1, 20, 2, 1);
-drawGraph(parent1.graph(1000, 800), '.svg');
+var network = Architect.Random(1, 20, 2, {
+  connections: 20,
+  gates: 4,
+  selfconnections: 4
+});
+
+drawGraph(network.graph(1000, 800), '.svg');
 ```
 
 will produce:
 
-![Random network](https://i.gyazo.com/8eadf7d6d87b2daa53fd54ba8be10a9f.png)
+![Random network](https://i.gyazo.com/2ce9c2eb7b75c66f24bd54495fea99c4.png)
 
 
