@@ -114,7 +114,7 @@ Architect.Random(input_size, hidden_size, output_size, options);
 * `output_size` : amount of output nodes
 
 Options:
-* `connections` : amount of connections (default is `2 * hidden_size`)
+* `connections` : amount of connections (default is `2 * hidden_size`, should always be bigger than `hidden_size`!)
 * `backconnections` : amount of recurrent connections (default is `0`)
 * `selfconnections` : amount of selfconnections (default is `0`)
 * `gates` : amount of gates (default is `0`)
