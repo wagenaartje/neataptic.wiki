@@ -19,6 +19,7 @@ ADD_GATE | Makes a node gate a connection
 SUB_GATE | Removes a gate from a connection
 ADD_BACK_CONN | Adds a recurrent connection
 SUB_BACK_CONN | Removes a recurrent connection
+SWAP_NODES | Swaps the bias and squash function between two nodes
 
 # Usage
 All of these mutation functions can be executed on any kind of network:
