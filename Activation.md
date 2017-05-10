@@ -18,7 +18,7 @@ BIPOLAR_SIGMOID | <img src="https://i.stack.imgur.com/HK3VY.png" width="120px"/>
 HARD_TANH | <img src="https://i.stack.imgur.com/CJnMI.png" width="120px"/> | <img src="https://i.gyazo.com/f976fa1e37c766da0a76e0360382b2ae.png" width="280px"/>
 ABSOLUTE :warning: | <img src="https://i.stack.imgur.com/BADmK.png" width="120px"/> | <img src="https://i.gyazo.com/c0689fbd94c4f4db460f67a8b9d505c9.png" width="280px"/>
 
-:warnign: avoid using this activation function on a node with a selfconnection 
+:warning: avoid using this activation function on a node with a selfconnection 
  
 # Usage 
 By default, a neuron uses a [Logistic Sigmoid](http://en.wikipedia.org/wiki/Logistic_function) as its squashing/activation function. You can change that property the following way:
