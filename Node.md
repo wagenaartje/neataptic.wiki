@@ -10,7 +10,7 @@ Property | contains
 -------- | --------
 bias    | the bias when calculating state
 squash   | activation function
-type    | 'input', 'hidden' or 'output', should not be used manually
+type    | 'input', 'hidden' or 'output', should not be used manually (setting to 'constant' will disable bias/weight changes)
 activation | activation value
 connections | dictionary of in and out connections
 old | stores the previous activation
