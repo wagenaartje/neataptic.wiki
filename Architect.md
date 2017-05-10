@@ -1,6 +1,11 @@
 > :warning: You may encounter log warnings, to turn this off, add `Config.warnings = false` to your script!
 
-You can construct networks designed entirely by your own with the following function:
+Architectures:
+* [Construct](https://github.com/wagenaartje/neataptic/wiki/Architect#construct) (make your own network)
+* [Perceptron](https://github.com/wagenaartje/neataptic/wiki/Architect#perceptron)
+* [LSTM](https://github.com/wagenaartje/neataptic/wiki/Architect#lstm)
+* [Random](https://github.com/wagenaartje/neataptic/wiki/Architect#random)
+* [NARX](https://github.com/wagenaartje/neataptic/wiki/Architect#narx)
 
 ## Construct
 For example, I want to have a network that looks like a square:
