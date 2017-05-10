@@ -16,7 +16,9 @@ BENT_IDENTITY | ![](https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Ac
 BIPOLAR | <img src="https://i.stack.imgur.com/5tQJ9.png" width="120px"/> | <img src="https://i.gyazo.com/47e224f7b2c3b84720f58ce1e2277392.png" width="280px"/>
 BIPOLAR_SIGMOID | <img src="https://i.stack.imgur.com/HK3VY.png" width="120px"/> | <img src="https://i.gyazo.com/b5910df22dc18ffa3ee41f0f729a83a1.png" width="280px"/>
 HARD_TANH | <img src="https://i.stack.imgur.com/CJnMI.png" width="120px"/> | <img src="https://i.gyazo.com/f976fa1e37c766da0a76e0360382b2ae.png" width="280px"/>
-ABSOLUTE | <img src="https://i.stack.imgur.com/BADmK.png" width="120px"/> | <img src="https://i.gyazo.com/c0689fbd94c4f4db460f67a8b9d505c9.png" width="280px"/>
+ABSOLUTE :warning: | <img src="https://i.stack.imgur.com/BADmK.png" width="120px"/> | <img src="https://i.gyazo.com/c0689fbd94c4f4db460f67a8b9d505c9.png" width="280px"/>
+
+:warnign: avoid using this activation function on a node with a selfconnection 
  
 # Usage 
 By default, a neuron uses a [Logistic Sigmoid](http://en.wikipedia.org/wiki/Logistic_function) as its squashing/activation function. You can change that property the following way:
