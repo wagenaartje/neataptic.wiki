@@ -182,7 +182,7 @@ narx.train(trainingData, {
   rate: 0.05
 });
 ```
-[Run it here](link coming)
+[Run it here](https://jsfiddle.net/wagenaartje/1o7t91yk/)
 
 The NARX network type has 'constant' nodes. These nodes won't affect the weight of their incoming connections and their bias will never change. Please do note that mutation CAN change all of these.
 
