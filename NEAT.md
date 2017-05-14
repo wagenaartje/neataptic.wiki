@@ -79,6 +79,9 @@ If mutation occurs (`randomNumber < mutationRate`), sets the amount of times a m
 #### network
 If you want to start the algorithm from a specific network, specify your network here.
 
+#### equal
+If genomes should always be treated as if having equal score during the crossover method. This creates more diverse offspring (but offspring resemble their parents less).
+
 ## Properties
 There are only a few properties
 
@@ -104,16 +107,21 @@ Initialises the first set of genomes. Should not be called manually.
 Loops the generation through a evaluation, selection, crossover and mutation process.
 
 #### evaluate()
-Evaluates the entire population. Should not be called manually.
+Evaluates the entire population by passing on the genome to the fitness function and taking the score.
 
 #### sort()
-Sorts the entire population by score. Should not be called manually.
+Sorts the entire population by score. Should be called after `evaluate()`
 
 #### getFittest()
 Returns the fittest genome (highest score) of the current generation
 
-#### getAverage()
+#### mutate()
+Mutates genomes in the population, each genome has `mutationRate` chance of being mutated.
 
+#### getOffspring()
+This function selects two genomes from the population with `getParent()`, and returns the offspring from those parents.
+
+#### getAverage()
 Returns the average fitness of the current population
 
 #### getParent()
