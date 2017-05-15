@@ -36,18 +36,9 @@ function fitnessFunction(genome){
 function loop(){
   neat.evolve();
   var fittest = neat.getFittest();
-  console.log('Generation', neat.generation, 'Best score', fittest.score);
 
   if(fittest.score < -0.03 && neat.generation < 500){
    setTimeout(loop, 100);
- } else {
-   console.log(
-     'Done, outputs:',
-     '[0,0]', Math.round(fittest.activate([0,0]) * 100)/100,
-     '[0,1]', Math.round(fittest.activate([0,1]) * 100)/100,
-     '[1,0]', Math.round(fittest.activate([1,0]) * 100)/100,
-     '[1,1]', Math.round(fittest.activate([1,1]) * 100)/100
-   );
  }
 };
 ```
