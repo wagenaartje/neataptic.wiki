@@ -6,8 +6,15 @@ Main
 
 <hr>
 
+Built-in netowrks
+* [Perceptron](https://github.com/wagenaartje/neataptic/wiki/Perceptron)
+* [LSTM](https://github.com/wagenaartje/neataptic/wiki/LSTM)
+* [NARX](https://github.com/wagenaartje/neataptic/wiki/NARX)
+* [Random](https://github.com/wagenaartje/neataptic/wiki/Random)
+* [Construct your own](https://github.com/wagenaartje/neataptic/wiki/Construct)
+<hr>
+
 Neural architecture
-* [Architect](https://github.com/wagenaartje/neataptic/wiki/Architect)
 * [Network](https://github.com/wagenaartje/neataptic/wiki/Network)
 * [Group](https://github.com/wagenaartje/neataptic/wiki/Group)
 * [Node](https://github.com/wagenaartje/neataptic/wiki/Node)
