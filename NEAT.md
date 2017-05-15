@@ -1,52 +1,47 @@
 The built-in NEAT class allows you create evolutionary algorithms with just a few lines of code. This is an example of evolving a neural network to act like an XOR:
 
 ```javascript
-  // Set up the NEAT algorithm
-  neat = new Neat(2, 1, fitnessFunction, {
-    mutation: [
-      Methods.Mutation.ADD_NODE,
-      Methods.Mutation.ADD_CONN,
-      Methods.Mutation.MOD_WEIGHT,
-      Methods.Mutation.MOD_BIAS,
-      Methods.Mutation.SUB_NODE,
-    ]
-  }
+/** The XOR training set */
+var trainingSet = [
+  { input: [0, 0], output: [0] },
+  { input: [0, 1], output: [1] },
+  { input: [1, 0], output: [1] },
+  { input: [1, 1], output: [0] },
+];
 
-  // Let's give it a fitness function
-  function fitnessFunction(genome){
-    var score = 0;
+/** Set up the built-in genetic algorithm */
+var neat = new Neat(2, 1, fitnessFunction, {
+  mutationAmount: 3,
+  mutationRate: 0.6,
+  equal: true
+});
 
-    // XOR distance
-    score -= Methods.Cost.MSE([0], genome.activate([0, 0])) * 5000;
-    score -= Methods.Cost.MSE([1], genome.activate([0, 1])) * 5000;
-    score -= Methods.Cost.MSE([1], genome.activate([1, 0])) * 5000;
-    score -= Methods.Cost.MSE([0], genome.activate([1, 1])) * 5000;
+/** Fitness function, calculate the error */
+function fitnessFunction(genome){
+  return -genome.test(trainingSet, Methods.Cost.MSE).error;
+}
 
-    // Size reduction
-    if(score <= -5000){
-      score -= Math.abs(6 - genome.nodes.length) * 1;
-      score -= Math.abs(5 - genome.connections.length) * 1;
-    }
+/** The main loop */
+function loop(){
+  neat.evolve();
+  var fittest = neat.getFittest();
+  console.log('Generation', neat.generation, 'Best score', fittest.score);
 
-    score -= genome.nodes.length + genome.connections.length * (-5000/score);
-    if(!isFinite(score)) score = 0;
-
-    return Math.round(score);
-  }
-
-  // Now loop the algorithm
-  function loop(){
-    neat.evolve();
-    var fittest = neat.getFittest();
-
-    if(fittest.score < -250 && neat.generation < 500){
-     setTimeout(loop, 100);
-    }
-
-  };
+  if(fittest.score < -0.03 && neat.generation < 500){
+   setTimeout(loop, 100);
+ } else {
+   console.log(
+     'Done, outputs:',
+     '[0,0]', Math.round(fittest.activate([0,0]) * 100)/100,
+     '[0,1]', Math.round(fittest.activate([0,1]) * 100)/100,
+     '[1,0]', Math.round(fittest.activate([1,0]) * 100)/100,
+     '[1,1]', Math.round(fittest.activate([1,1]) * 100)/100
+   );
+ }
+};
 ```
+Run it [here](https://jsfiddle.net/wagenaartje/2L0dnyg6/2/)!
 
-<i> Please note that the built-in NEAT genetic algorithm does not support gated- and selfconnections yet </i>
 
 ## Options
 The constructor comes with various options. The constructor works as follows:
