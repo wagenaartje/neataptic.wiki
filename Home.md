@@ -39,7 +39,7 @@ function loop(){
 
   if(fittest.score < -0.03 && neat.generation < 500){
    setTimeout(loop, 100);
- }
+  }
 };
 ```
 Run it [here](https://jsfiddle.net/wagenaartje/2L0dnyg6/2/)!
