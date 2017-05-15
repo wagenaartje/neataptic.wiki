@@ -1,0 +1,31 @@
+This is similar to a liquid state machine network. 
+
+```javascript
+Architect.Random(input_size, hidden_size, output_size, options);
+```
+
+* `input_size` : amount of input nodes
+* `hidden_size` : amount of nodes inbetween input and output
+* `output_size` : amount of output nodes
+
+Options:
+* `connections` : amount of connections (default is `2 * hidden_size`, should always be bigger than `hidden_size`!)
+* `backconnections` : amount of recurrent connections (default is `0`)
+* `selfconnections` : amount of selfconnections (default is `0`)
+* `gates` : amount of gates (default is `0`)
+
+For example:
+
+```javascript
+var network = Architect.Random(1, 20, 2, {
+  connections: 20,
+  gates: 4,
+  selfconnections: 4
+});
+
+drawGraph(network.graph(1000, 800), '.svg');
+```
+
+will produce:
+
+![Random network](https://i.gyazo.com/2ce9c2eb7b75c66f24bd54495fea99c4.png)
