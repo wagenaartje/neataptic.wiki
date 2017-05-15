@@ -2,6 +2,7 @@ Main
 * [Home](https://github.com/wagenaartje/gynaptic/wiki)
 * [Graph](https://github.com/wagenaartje/neataptic/tree/master/graph)
 * [Visualising 101](https://github.com/wagenaartje/gynaptic/wiki/Visualising-101)
+* [Normalization 101](https://github.com/wagenaartje/neataptic/wiki/Normalization-101)
 
 <hr>
 
