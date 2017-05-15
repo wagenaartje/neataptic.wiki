@@ -1,7 +1,7 @@
-This is similar to a liquid state machine network. 
+A random network is similar to a liquid network. This network will start of with a given pool of nodes, and will then create random connections between them. This network is really only useful for the initialisation of the population for a genetic algorithm.
 
 ```javascript
-Architect.Random(input_size, hidden_size, output_size, options);
+new Architect.Random(input_size, hidden_size, output_size, options);
 ```
 
 * `input_size` : amount of input nodes
