@@ -41,4 +41,69 @@ myNode.mutate(Methods.Mutation.MOD_BIAS);
 ```
 
 # Config
-Some methods are configurable! Check out the methods/mutation.js file and take a look.
+Some methods are configurable! You can change these config values as follows:
+
+```js
+option = value;
+
+// eg.
+Methods.Mutation.MOD_ACTIVATION.mutateOutput = false;
+```
+
+Or you can edit the `methods/mutation.js` file to change the default values.
+
+&zwnj;
+
+```js
+Methods.Mutation.SUB_NODE.keep_gates // default: true
+```
+When removing a node, you remove the connections and intialise new ones. Setting this option to true will make sure if the removed connections were gated, so will be the new ones.
+
+&zwnj;
+
+```js
+Methods.Mutation.MOD_WEIGHT.min // default: -1
+Methods.Mutation.MOD_WEIGHT.max // default: 1
+```
+Sets the upper and lower bounds of the modifcation of connection weights. 
+
+&zwnj;
+
+```js
+Methods.Mutation.MOD_BIAS.min // default: -1
+Methods.Mutation.MOD_BIAS.max // default: 1
+```
+Sets the upper and lower bounds of the modifcation of neuron biases. 
+
+&zwnj;
+
+```js
+Methods.Mutation.MOD_ACTIVATION.mutateOutput // default: true
+```
+Disable this option if you want the have the activation function of the output neurons unchanged. Useful if you want to keep the output of your neural network normalized.
+
+&zwnj;
+
+```js
+Methods.Mutation.MOD_ACTIVATION.allowed
+
+// default:
+[
+  Activation.LOGISTIC,
+  Activation.TANH,
+  Activation.RELU,
+  Activation.IDENTITY,
+  Activation.STEP,
+  Activation.SOFTSIGN,
+  Activation.SINUSOID,
+  Activation.GAUSSIAN,
+  Activation.BENT_IDENTITY,
+  Activation.BIPOLAR,
+  Activation.BIPOLAR_SIGMOID,
+  Activation.HARD_TANH,
+  Activation.ABSOLUTE
+]
+```
+This option allows you to specify which [activation functions](https://github.com/wagenaartje/neataptic/wiki/Activation) you want to allow in your neural network.
+
+&zwnj;
