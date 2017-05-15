@@ -18,7 +18,7 @@ var network = Architect.Construct([A, B, C, D]);
 
 And voila, basically a square, but stretched out, right?
 
-![Square](https://i.gyazo.com/16f43a9324236b0e79923aeb433b3734.png)
+![Square](https://i.gyazo.com/c91f9ce9df69f6e085535a642355b88a.png)
 
 The `construct()` function looks for nodes that have no input connections, and labels them as an input node. The same for output nodes: it looks for nodes without an output connection (and gating connection), and labels them as an output node!
 
