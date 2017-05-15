@@ -28,4 +28,4 @@ drawGraph(network.graph(1000, 800), '.svg');
 
 will produce:
 
-![Random network](https://i.gyazo.com/fc9af3fecee9e7474e8a386657250e17.png)
+<img src="https://i.gyazo.com/fc9af3fecee9e7474e8a386657250e17.png" width="100%"/>
