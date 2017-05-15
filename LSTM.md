@@ -2,7 +2,7 @@ The [long short-term memory](http://en.wikipedia.org/wiki/Long_short_term_memory
 
 ![Long short-term memory cell](https://i.gyazo.com/9d4310c6175006d1bad5669d0249061c.png)
 
-To use this architecture you have to set at least one input layer, one memory block assembly (consisting of four layers: input gate, memory cell, forget gate and output gate), and an output layer.
+To use this architecture you have to set at least one input node, one memory block assembly (consisting of four nodes: input gate, memory cell, forget gate and output gate), and an output node.
 
 ```javascript
 var myLSTM = new Architect.LSTM(2,6,1);
