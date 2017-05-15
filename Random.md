@@ -18,7 +18,7 @@ For example:
 
 ```javascript
 var network = Architect.Random(1, 20, 2, {
-  connections: 20,
+  connections: 40,
   gates: 4,
   selfconnections: 4
 });
@@ -28,4 +28,4 @@ drawGraph(network.graph(1000, 800), '.svg');
 
 will produce:
 
-![Random network](https://i.gyazo.com/2ce9c2eb7b75c66f24bd54495fea99c4.png)
+![Random network](https://i.gyazo.com/fc9af3fecee9e7474e8a386657250e17.png)
