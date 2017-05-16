@@ -48,13 +48,13 @@ Sets the population size of each generation. Default is 50.
 Sets the [elitism](https://www.researchgate.net/post/What_is_meant_by_the_term_Elitism_in_the_Genetic_Algorithm) of every evolution loop. Default is 0.
 
 #### mutation
-Sets the allowed mutation methods used in the evolutionary process. Must be an array (e.g. `[Methods.Mutation.ADD_NODE, Methods.Mutation.SUB_NODE]`). Default is `ADD_NODE` and `ADD_CONN`. A random mutation method will be chosen from the array when mutation occrus.
+Sets the allowed [mutation methods](https://github.com/wagenaartje/neataptic/wiki/Mutation) used in the evolutionary process. Must be an array (e.g. `[Methods.Mutation.ADD_NODE, Methods.Mutation.SUB_NODE]`). Default mutation methods are all non-recurrent mutation methods. A random mutation method will be chosen from the array when mutation occrus.
 
 #### selection
-Sets the allowed selection methdos used in the evolutionary process. Must be an array. Must be an array (e.g. `[Selection.FITNESS_PROPORTIONATE]`). Default is `FITNESS_PROPORTIONATE`.
+Sets the allowed [selection methods](https://github.com/wagenaartje/neataptic/wiki/Selection) used in the evolutionary process. Must be an array. Must be an array (e.g. `[Selection.FITNESS_PROPORTIONATE]`). Default is `FITNESS_PROPORTIONATE`.
 
 #### crossover
-Sets the allwed crososver methods used in the evolutionary process. Must be an array. **disabled as of now**
+Sets the allwed crossover methods used in the evolutionary process. Must be an array. **disabled as of now**
 
 #### mutationRate
 Sets the mutation rate. If set to `0.3`, 30% of the new population will be mutated. Default is `0.3`.
@@ -82,6 +82,9 @@ The fitness function that is used to evaluate genomes
 
 #### generation
 Generation counter
+
+#### population
+An array containing all the genomes of the current generation
 
 ## Functions
 There are a few built-in functions. For the client, only `getFittest()` and `evolve()` is important. In the future, there will be a combination of backpropagation and evolution. Stay tuned
