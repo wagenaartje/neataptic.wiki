@@ -70,6 +70,7 @@ However, options allow you to finetune the training process:
   <summary>clear</summary>
    If set to <code>true</code>, will clear the network after every activation. This is useful for training <a href="https://github.com/wagenaartje/neataptic/wiki/Architect#lstm">LSTM</a>'s, more importantly for timeseries prediction. Default: <code>false</code>
 </details>
+&zwnj;
 
 So the followign setup will train until the error of <code>0.0001</code> is reached or if the iterations hit <code>1000</code>. It will log the status every iteration as well. The rate has been lowered to <code>0.2</code>.
 
@@ -103,6 +104,7 @@ The last option is the <b>crossValidate</b> option, which will validate if the n
   <summary>crossValidate.testError</summary>
    Sets the target error of the validation set.
 </details>
+&zwnj;
 
 So an example of cross validation would be:
 
@@ -127,6 +129,8 @@ network.train(trainingSet, {
 </pre>
 
 PS: don't use cross validation for small sets, this is just an example!
+
+<hr>
 </details>
 
 <details> 
@@ -174,6 +178,7 @@ This penalty will get added on top of the error. Your growth should be a very sm
   <summary>log</summary>
    If set to <code>n</code>, will output every <code>n</code> iterations (<code>log : 1</code> will log every iteration)
 </details>
+&zwnj;
 
 This function will output an object containing the final error, amount of iterations, time and the evolved network:
 
@@ -210,7 +215,7 @@ results.evolved.activate([1,1]); // -0.008
 </details>
 <details> 
   <summary>Sequence timeseries</summary>
-</pre>
+<pre>
 var network = new neataptic.Architect.LSTM(1,1,1);
 
 // Train the XOR gate (in sequence!)
@@ -228,6 +233,8 @@ lstm.activate([0]); // 0.9493
 lstm.activate([0]); // 0.0332
 </pre>
 </details>
+
+<hr>
 
 </details>
 
