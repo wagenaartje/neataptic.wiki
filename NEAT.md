@@ -1,38 +1,66 @@
-The built-in NEAT class allows you create evolutionary algorithms with just a few lines of code. This is an example of evolving a neural network to act like an XOR:
+The built-in NEAT class allows you create evolutionary algorithms with just a few lines of code. If you want to evolve neural networks to conform a given dataset, check out [this](https://github.com/wagenaartje/neataptic/wiki/Network#functions) page. The following code is from the [Agario-AI](https://github.com/wagenaartje/agario-ai) built with Neataptic.
 
 ```javascript
-/** The XOR training set */
-var trainingSet = [
-  { input: [0, 0], output: [0] },
-  { input: [0, 1], output: [1] },
-  { input: [1, 0], output: [1] },
-  { input: [1, 1], output: [0] },
-];
+/** Construct the genetic algorithm */
+function initNeat(){
+  neat = new Neat(
+    1 + PLAYER_DETECTION * 3 + FOOD_DETECTION * 2,
+    2,
+    null,
+    {
+      mutation: Methods.Mutation.ALL
+      popsize: PLAYER_AMOUNT,
+      mutationRate: MUTATION_RATE,
+      elitism: Math.round(ELITISM_PERCENT * PLAYER_AMOUNT),
+      network: new Architect.Random(
+        1 + PLAYER_DETECTION * 3 + FOOD_DETECTION * 2,
+        START_HIDDEN_SIZE,
+        2
+      )
+    }
+  );
 
-/** Set up the built-in genetic algorithm */
-var neat = new Neat(2, 1, fitnessFunction, {
-  mutationAmount: 3,
-  mutationRate: 0.6,
-  equal: true
-});
-
-/** Fitness function, calculate the error */
-function fitnessFunction(genome){
-  return -genome.test(trainingSet, Methods.Cost.MSE).error;
+  if(USE_TRAINED_POP) neat.population = population;
 }
 
-/** The main loop */
-function loop(){
-  neat.evolve();
-  var fittest = neat.getFittest();
+/** Start the evaluation of the current generation */
+function startEvaluation(){
+  players = [];
+  highestScore = 0;
 
-  if(fittest.score < -0.03 && neat.generation < 500){
-   setTimeout(loop, 100);
+  for(var genome in neat.population){
+    genome = neat.population[genome];
+    new Player(genome);
   }
-};
-```
-Run it [here](https://jsfiddle.net/wagenaartje/2L0dnyg6/2/)!
+}
 
+/** End the evaluation of the current generation */
+function endEvaluation(){
+  console.log('Generation:', neat.generation, '- average score:', neat.getAverage());
+
+  neat.sort();
+  var newPopulation = [];
+
+  // Elitism
+  for(var i = 0; i < neat.elitism; i++){
+    newPopulation.push(neat.population[i]);
+  }
+
+  // Breed the next individuals
+  for(var i = 0; i < neat.popsize - neat.elitism; i++){
+    newPopulation.push(neat.getOffspring());
+  }
+
+  // Replace the old population with the new population
+  neat.population = newPopulation;
+  neat.mutate();
+
+  neat.generation++;
+  startEvaluation();
+}
+```
+
+You might also want to check out the [target-seeking project](https://github.com/wagenaartje/target-seeking-ai) built with Neataptic.
 
 ## Options
 The constructor comes with various options. The constructor works as follows:
