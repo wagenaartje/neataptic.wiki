@@ -41,32 +41,50 @@ The constructor comes with various options. The constructor works as follows:
 new Neat(input, output, fitnessFunction, options); // options should be an object
 ```` 
 
-#### popsize
-Sets the population size of each generation. Default is 50.
+<details> 
+  <summary>popsize</summary>
+   Sets the population size of each generation. Default is 50.
+</details>
 
-#### elitism
-Sets the [elitism](https://www.researchgate.net/post/What_is_meant_by_the_term_Elitism_in_the_Genetic_Algorithm) of every evolution loop. Default is 0.
+<details> 
+  <summary>elitism</summary>
+   Sets the <a href="https://www.researchgate.net/post/What_is_meant_by_the_term_Elitism_in_the_Genetic_Algorithm">elitism</a> of every evolution loop. Default is 0.
+</details>
 
-#### mutation
-Sets the allowed [mutation methods](https://github.com/wagenaartje/neataptic/wiki/Mutation) used in the evolutionary process. Must be an array (e.g. `[Methods.Mutation.ADD_NODE, Methods.Mutation.SUB_NODE]`). Default mutation methods are all non-recurrent mutation methods. A random mutation method will be chosen from the array when mutation occrus.
+<details> 
+  <summary>mutation</summary>
+Sets the allowed <a href="https://github.com/wagenaartje/neataptic/wiki/Mutation">mutation methods</a> used in the evolutionary process. Must be an array (e.g. <code>[Methods.Mutation.ADD_NODE, Methods.Mutation.SUB_NODE]</code>). Default mutation methods are all non-recurrent mutation methods. A random mutation method will be chosen from the array when mutation occrus.
+</details>
 
-#### selection
-Sets the allowed [selection methods](https://github.com/wagenaartje/neataptic/wiki/Selection) used in the evolutionary process. Must be an array. Must be an array (e.g. `[Selection.FITNESS_PROPORTIONATE]`). Default is `FITNESS_PROPORTIONATE`.
+<details> 
+  <summary>selection</summary>
+Sets the allowed <a href="https://github.com/wagenaartje/neataptic/wiki/Selection">selection methods</a> used in the evolutionary process. Must be an array. Must be an array (e.g. <code>[Selection.FITNESS_PROPORTIONATE]</code>). Default is <code>FITNESS_PROPORTIONATE</code>.
+</details>
 
-#### crossover
-Sets the allwed crossover methods used in the evolutionary process. Must be an array. **disabled as of now**
+<details> 
+  <summary>crossover</summary>
+Sets the all0wed crossover methods used in the evolutionary process. Must be an array. <b>disabled as of now</b>
+</details>
 
-#### mutationRate
-Sets the mutation rate. If set to `0.3`, 30% of the new population will be mutated. Default is `0.3`.
+<details> 
+  <summary>mutationRate</summary>
+Sets the mutation rate. If set to <code>0.3</code>, 30% of the new population will be mutated. Default is <code>0.3</code>.
+</details>
 
-#### mutationAmount
-If mutation occurs (`randomNumber < mutationRate`), sets the amount of times a mutation method will be applied to the network
+<details> 
+  <summary>mutationAmount</summary>
+If mutation occurs (<code>randomNumber < mutationRate</code>), sets the amount of times a mutation method will be applied to the network
+</details>
 
-#### network
+<details> 
+  <summary>network</summary>
 If you want to start the algorithm from a specific network, specify your network here.
+</details>
 
-#### equal
-If genomes should always be treated as if having equal score during the crossover method. This creates more diverse offspring (but offspring resemble their parents less).
+<details> 
+  <summary>equal</summary>
+If you want to start the algorithm from a specific network, specify your network here.
+</details>
 
 ## Properties
 There are only a few properties
