@@ -130,6 +130,108 @@ PS: don't use cross validation for small sets, this is just an example!
 </details>
 
 <details> 
+  <summary>evolve</summary>
+  The evolve function will evolve the network to conform the given training set. If you want to perform neuroevolution on problems without a training set, check out <a href="https://github.com/wagenaartje/neataptic/wiki/NEAT">this wiki page</a>. This function may not always be succesful, so always specify a number of iterations for it too maximally run. The constructor:
+
+<pre>
+myNetwork.evolve(set, options);
+</pre>
+
+Where <code>set</code> is your training set. An example is coming up ahead. Please note that there are <b>a lot</b> of options, here are the basic options:
+
+<details> 
+  <summary>cost</summary>
+   Specify the cost function for the evolution, this tells a genome in the population how well it's performing.
+</details>
+
+<details> 
+  <summary>amount</summary>
+   Set the amount of times to test the trainingset on a genome each generation. Useful for timeseries. Do not use for regular feedfoward problems. Default is <code>1</code>.
+</details>
+
+<details> 
+  <summary>growth</summary>
+Set the penalty you want to give for large networks. The penalty get's calculated as follows:
+
+<pre>
+penalty = (genome.nodes.length + genome.connectoins.length + genome.gates.length) * growth;
+</pre>
+
+This penalty will get added on top of the error. Your growth should be a very small number, the default value is <code>0.0001</code>
+</details>
+
+<details> 
+  <summary>iterations</summary>
+  Set the maximum amount of iterations/generations for the algorithm to run. Always specify this, as the algorithm will not always converge.
+</details>
+
+<details> 
+  <summary>error</summary>
+  Set the target error. The algorithm will stop once this target error has been reached. The default value is <code>0.005</code>.
+</details>
+
+<details> 
+  <summary>log</summary>
+   If set to <code>n</code>, will output every <code>n</code> iterations (<code>log : 1</code> will log every iteration)
+</details>
+
+This function will output an object containing the final error, amount of iterations, time and the evolved network:
+
+<pre>
+return results = {
+  error: mse,
+  generations: neat.generation,
+  time: Date.now() - start,
+  evolved: fittest
+};
+</pre>
+
+Here are some evolution examples:
+
+<details> 
+  <summary>XOR</summary>
+   Activates the network. It will activate all the nodes in activation order and produce an output. 
+<pre>
+var network = new Network(2,1);
+
+// trainingSet is the same as in the previous example
+var results = network.evolve(trainingSet, {
+  mutation: Methods.Mutation.FFW,
+  equal: true,
+  elitism: 5,
+  mutationRate: 0.5
+});
+
+results.evolved.activate([0,0]); // 0.2413
+results.evolved.activate([0,1]); // 1.0000
+results.evolved.activate([1,0]); // 0.7663
+results.evolved.activate([1,1]); // -0.008
+</pre>
+</details>
+<details> 
+  <summary>Sequence timeseries</summary>
+</pre>
+var network = new neataptic.Architect.LSTM(1,1,1);
+
+// Train the XOR gate (in sequence!)
+lstm.train([{ input: [0], output: [0]},
+            { input: [1], output: [1]},
+            { input: [1], output: [0]},
+            { input: [0], output: [1]},
+            { input: [0], output: [0]}]);
+
+// It now outputs a high value when input is changed :)
+lstm.activate([0]); // 0.0004
+lstm.activate([1]); // 0.8994
+lstm.activate([1]); // 0.0921
+lstm.activate([0]); // 0.9493
+lstm.activate([0]); // 0.0332
+</pre>
+</details>
+
+</details>
+
+<details> 
   <summary>activate</summary>
    Activates the network. It will activate all the nodes in activation order and produce an output. 
 
