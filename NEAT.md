@@ -89,53 +89,86 @@ If you want to start the algorithm from a specific network, specify your network
 ## Properties
 There are only a few properties
 
-#### input
-The amount of input neurons each genome has
+<details> 
+  <summary>input</summary>
+   The amount of input neurons each genome has
+</details>
 
-#### output
-The amount of output neurons each genome has
+<details> 
+  <summary>output</summary>
+   The amount of output neurons each genome has
+</details>
 
-#### fitness
-The fitness function that is used to evaluate genomes
+<details> 
+  <summary>fitness</summary>
+   The fitness function that is used to evaluate genomes
+</details>
 
-#### generation
-Generation counter
+<details> 
+  <summary>generation</summary>
+   Generation counter
+</details>
 
-#### population
-An array containing all the genomes of the current generation
+<details> 
+  <summary>population</summary>
+   An array containing all the genomes of the current generation
+</details>
 
 ## Functions
 There are a few built-in functions. For the client, only `getFittest()` and `evolve()` is important. In the future, there will be a combination of backpropagation and evolution. Stay tuned
 
-#### createPool()
-Initialises the first set of genomes. Should not be called manually.
+<details> 
+  <summary>createPool()</summary>
+   Initialises the first set of genomes. Should not be called manually.
+</details>
 
-#### evolve()
-Loops the generation through a evaluation, selection, crossover and mutation process.
+<details> 
+  <summary>evolve()</summary>
+   Loops the generation through a evaluation, selection, crossover and mutation process.
+</details>
 
-#### evaluate()
-Evaluates the entire population by passing on the genome to the fitness function and taking the score.
+<details> 
+  <summary>evaluate()</summary>
+   Evaluates the entire population by passing on the genome to the fitness function and taking the score.
+</details>
 
-#### sort()
-Sorts the entire population by score. Should be called after `evaluate()`
+<details> 
+  <summary>sort()</summary>
+   Sorts the entire population by score. Should be called after <code>evaluate()</code>
+</details>
 
-#### getFittest()
-Returns the fittest genome (highest score) of the current generation
+<details> 
+  <summary>getFittest()</summary>
+   Returns the fittest genome (highest score) of the current generation
+</details>
 
-#### mutate()
-Mutates genomes in the population, each genome has `mutationRate` chance of being mutated.
+<details> 
+  <summary>mutate()</summary>
+   Mutates genomes in the population, each genome has <code>mutationRate</code> chance of being mutated.
+</details>
 
-#### getOffspring()
-This function selects two genomes from the population with `getParent()`, and returns the offspring from those parents.
+<details> 
+  <summary>getOffspring()</summary>
+   This function selects two genomes from the population with <code>getParent()</code>, and returns the offspring from those parents.
+</details>
 
-#### getAverage()
-Returns the average fitness of the current population
+<details> 
+  <summary>getAverage()</summary>
+   Returns the average fitness of the current population
+</details>
 
-#### getParent()
-Returns a parent selected using one of the selection methods provided. Should be called after evaluation. Should not be called manually.
+<details> 
+  <summary>getParent()</summary>
+   Returns a parent selected using one of the selection methods provided. Should be called after evaluation. Should not be called manually.
+</details>
 
-#### export()
-Exports the current population of the set up algorithm to a list containing json objects of the networks. Can be used later with `import(json)` to reload the population
+<details> 
+  <summary>export()</summary>
+   Exports the current population of the set up algorithm to a list containing json objects of the networks. Can be used later with <code>import(json)</code> to reload the population
+</details>
 
-#### import(json)
-Imports population from a json. Must be an array of networks that have converted to json (with `myNetwork.toJSON()`)
+<details> 
+  <summary>import(json)</summary>
+   Imports population from a json. Must be an array of networks that have converted to json (with <code>myNetwork.toJSON()</code>)
+</details>
+
