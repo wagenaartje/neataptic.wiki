@@ -57,7 +57,7 @@ Or you can edit the `methods/mutation.js` file to change the default values.
 ```js
 Methods.Mutation.SUB_NODE.keep_gates // default: true
 ```
-When removing a node, you remove the connections and intialise new ones. Setting this option to true will make sure if the removed connections were gated, so will be the new ones.
+When removing a node, you remove the connections and intialise new ones. Setting this option to true will make sure if the removed connections were gated, so will the new ones be.
 
 &zwnj;
 
