@@ -5,35 +5,21 @@ Networks are very easy to create. All you have to do is specify an `input` size 
 var myNetwork = new Network(2, 1);
 ```
 
-And if you want to create a layered network, use:
+If you want to create more advanced networks, check out the 'Networks' tab on the right.
 
-```javascript
-// Network with 3 input neurons, 2 hidden layers with 2 hidden neurons each and 4 output neurons
-var myNetwork = new Architect.Perceptron(3, 2, 2, 4);
-```
+## Functions
 
-Network properties:
+<details> 
+  <summary>train</summary>
+   The train method allows you to train your network with given parameters. It also has an option for <a href="https://en.wikipedia.org/wiki/Cross-validation_(statistics)">cross-validation</a>.
 
-Property | contains 
--------- | --------
-input    | input size
-output   | output size
-nodes    | array of nodes
-connections | array of connections
-gates | array of gated connections
-selfconns | array of activated self connections
-
-
-## train
-The train method allows you to train your network with given parameters. It also has an option for [cross-validation](https://en.wikipedia.org/wiki/Cross-validation_(statistics)).
-
-```javascript
+<pre>
 myNetwork.train(set, options)
-```
+</pre>
 
-Where set is an error containing objects in the following way: `{ input: [input(s)], output: [output(s)] }. So for example, this is how you would train an XOR:
+Where set is an error containing objects in the following way: <code>{ input: [input(s)], output: [output(s)] }</code>. So for example, this is how you would train an XOR:
 
-```javascript
+<pre>
 var network = new Architect.Perceptron(2,4,1);
 
 // Train the XOR gate
@@ -43,79 +29,120 @@ network.train([{ input: [0,0], output: [0] },
                { input: [1,1], output: [0] }]);
 
 network.activate([0,1]); // 0.9824...
-```
+</pre>
 
 However, options allow you to finetune the training process:
 
-* **log**. If set to `n`, will output every `n` iterations (`log : 1` will log every iteration)
-* **error**. The target error to reach, once the network falls below this error, the process is stopped. Default: `0.005`
-* **cost**. The cost function to use. See [cost methods](https://github.com/wagenaartje/neataptic/wiki/Cost). Default: `Methods.Cost.MSE`
-* **rate**. Sets the learning rate of the backpropagation process. Default: `0.3`.
-* **shuffle**. When set to `true`, will shuffle the training data every iteration. A good option to use if your network is performing less in cross validation than in the real training set. Default: `false`
-* **iterations**. Sets the amount of iterations the process will maximally run, even when the target error has not been reached. Default: `NaN`
-* **clear**. If set to `true`, will clear the network after every activation. This is useful for training [LSTM](https://github.com/wagenaartje/neataptic/wiki/Architect#lstm)'s, more importantly for timeseries prediction. Default: `false`
+<details> 
+  <summary>log</summary>
+   If set to <code>n</code>, will output every <code>n</code> iterations (<code>log : 1</code> will log every iteration)
+</details>
 
-So this setup will train until the error of `0.0001` is reached or if the iterations hit `1000`. It will log the status every iteration as well. The rate has been lowered to `0.2`.
+<details> 
+  <summary>error</summary>
+   The target error to reach, once the network falls below this error, the process is stopped. Default: <code>0.005</code>
+</details>
 
-```javascript
+<details> 
+  <summary>cost</summary>
+   The cost function to use. See <a href="https://github.com/wagenaartje/neataptic/wiki/Cost">cost methods</a>. Default: <code>Methods.Cost.MSE</code>
+</details>
+
+<details> 
+  <summary>rate</summary>
+   Sets the learning rate of the backpropagation process. Default: <codE>0.3</code>.
+</details>
+
+<details> 
+  <summary>shuffle</summary>
+   When set to <code>true</code>, will shuffle the training data every iteration. A good option to use if your network is performing less in cross validation than in the real training set. Default: <code>false</code>
+</details>
+
+<details> 
+  <summary>iterations</summary>
+   Sets the amount of iterations the process will maximally run, even when the target error has not been reached. Default: <code>NaN</code>
+</details>
+
+<details> 
+  <summary>clear</summary>
+   If set to <code>true</code>, will clear the network after every activation. This is useful for training <a href="https://github.com/wagenaartje/neataptic/wiki/Architect#lstm">LSTM</a>'s, more importantly for timeseries prediction. Default: <code>false</code>
+</details>
+
+So the followign setup will train until the error of <code>0.0001</code> is reached or if the iterations hit <code>1000</code>. It will log the status every iteration as well. The rate has been lowered to <code>0.2</code>.
+
+<pre>
 var network = new Architect.Perceptron(2,4,1);
 
+var trainingSet = [
+  { input: [0,0], output: [1] },
+  { input: [0,1], output: [0] },
+  { input: [1,0], output: [0] },
+  { input: [1,1], output: [1] }
+];
+
 // Train the XNOR gate
-network.train([
-                { input: [0,0], output: [1] },
-                { input: [0,1], output: [0] },
-                { input: [1,0], output: [0] },
-                { input: [1,1], output: [1] }
-              ],
-              {
-                 log: 1,
-                 iterations: 1000,
-                 error: 0.0001,
-                 rate: 0.2
-              });
+network.train(trainingSet, {
+  log: 1,
+  iterations: 1000,
+  error: 0.0001,
+  rate: 0.2
+});
+</pre>
 
-```
+The last option is the <b>crossValidate</b> option, which will validate if the network also performs well enough on a non-trained part of the given set. Options:
 
-The last option is the **crossValidate** option, which will validate if the network also performs well enough on a non-trained part of the given set. Options:
+<details> 
+  <summary>crossValidate.testSize</summary>
+   Sets the amount of test cases that should be assigned to cross validation. If set to <code>0.4</code>, 40% of the given set will be used for cross validation.
+</details>
 
-* **crossValidate.testSize** sets the amount of test cases that should be assigned to cross validation. If set to `0.4`, 40% of the given set will be used for cross validation.
-* **crossValidate.testError** sets the target error of the validation set.
+<details> 
+  <summary>crossValidate.testError</summary>
+   Sets the target error of the validation set.
+</details>
 
 So an example of cross validation would be:
 
-```javascript
+<pre>
 var network = new Architect.Perceptron(2,4,1);
 
+var trainingSet = [
+  { input: [0,0], output: [1] },
+  { input: [0,1], output: [0] },
+  { input: [1,0], output: [0] },
+  { input: [1,1], output: [1] }
+];
+
 // Train the XNOR gate
-network.train([
-                { input: [0,0], output: [1] },
-                { input: [0,1], output: [0] },
-                { input: [1,0], output: [0] },
-                { input: [1,1], output: [1] }
-              ],
-              { crossValidate : {
-                                  testSize: 0.4, 
-                                  testError: 0.02
-                                 }
-              });
-```
+network.train(trainingSet, { 
+  crossValidate : 
+    {
+      testSize: 0.4, 
+      testError: 0.02
+    }
+});
+</pre>
 
 PS: don't use cross validation for small sets, this is just an example!
+</details>
 
-## activate
-Activates the network. It will activate all the nodes in activation order and produce an output. 
+<details> 
+  <summary>activate</summary>
+   Activates the network. It will activate all the nodes in activation order and produce an output. 
 
-``` javascript
+<pre>
 // Create a network
 var myNetwork = new Network(3, 2);
 
 myNetwork.activate([0.8, 1, 0.21]); // gives: [0.49, 0.51]
-```
+</pre>
+</details>
 
-## propagate
-This function allows you to teach the network. If you want to do more complex training, use the `network.train()` function.
+<details> 
+  <summary>propagate</summary>
+   This function allows you to teach the network. If you want to do more complex training, use the <code>network.train()</code> function.
 
-```javascript
+<pre>
 var myNetwork = new Network(1,1);
 
 // This trains the network to function as a NOT gate
@@ -126,63 +153,77 @@ for(var i = 0; i < 1000; i++){
   network.activate([1]); 
   network.propagate(0.3, [0]);
 }
-```
+</pre>
 
-The above example teaches the network to output `[1]` when input `[0]` is given and the other way around. Main usage:
+The above example teaches the network to output <code>[1]</code> when input <code>[0]</code> is given and the other way around. Main usage:
 
-```javascript
+<pre>
 network.activate(input);
 network.propagate(learning_rate, desired_output);
 ```
+</pre>
+</details>
 
-## merge
-The merge functions takes two networks, the output size of `network1` should be the same size as the input of `network2`. Merging will always be one to one to conserve the purpose of the networks. Usage:
+<details> 
+  <summary>merge</summary>
+   The merge functions takes two networks, the output size of <code>network1</code> should be the same size as the input of <code>network2</code>. Merging will always be one to one to conserve the purpose of the networks. Usage:
 
-```javascript
+<pre>
 var XOR = Architect.Perceptron(2,4,1); // assume this is a trained XOR
 var NOT = Architect.Perceptron(1,2,1); // assume this is a trained NOT
 
 // combining these will create an XNOR
 var XNOR = Network.merge(XOR, NOT);
-```
+</pre>
+</details>
 
-## connect
-Connects two nodes in the network:
+<details> 
+  <summary>connect</summary>
+   Connects two nodes in the network:
 
-```javascript
+<pre>
 myNetwork.connect(myNetwork.nodes[4], myNetwork.nodes[5]);
-```
+</pre>
+</details>
 
-## remove
-Removes a node from a network, all its connections will be redirected. If it gates a connection, the gate will be removed.
+<details> 
+  <summary>remove</summary>
+   Removes a node from a network, all its connections will be redirected. If it gates a connection, the gate will be removed.
 
-```javascript
+<pre>
 myNetwork = new Architect.Perceptron(1,4,1);
 
 // Remove a node
 myNetwork.remove(myNetwork.nodes[2]);
-```
-## disconnect
-Disconnects two nodes in the network:
+</pre>
+</details>
 
-```javascript
+<details> 
+  <summary>disconnect</summary>
+   Disconnects two nodes in the network:
+
+<pre>
 myNetwork.disconnect(myNetwork.nodes[4], myNetwork.nodes[5]);
 // now node 4 does not have an effect on the output of node 5 anymore 
-```
+</pre>
+</details>
 
-## gate
-Makes a network node gate a connection:
+<details> 
+  <summary>gate</summary>
+   Makes a network node gate a connection:
 
-```javascript
+<pre>
 myNetwork.gate(myNetwork.nodes[1], myNetwork.connections[5]
-```
+</pre>
 
-Not the weight of connection 5 is multiplied with the activation of node 1!
+Now the weight of connection 5 is multiplied with the activation of node 1!
+</details>
 
-## ungate
-Removes a gate from a connection:
+<details> 
+  <summary>ungate</summary>
+   Removes a gate from a connection:
 
-```javascript
+<pre>
 myNetwork = new Architect.Perceptron(1, 4, 2);
 
 // Gate a connection
@@ -190,46 +231,89 @@ myNetwork.gate(myNetwork.nodes[2], myNetwork.connections[5]);
 
 // Remove the gate from the connection
 myNetwork.ungate(myNetwork.connections[5]);
-```
+</pre>
+</details>
 
-## mutate
+<details> 
+  <summary>mutate</summary>
+   Mutates the network. See <a href="https://github.com/wagenaartje/neataptic/wiki/Mutation">Methods/Mutation</a>.
+</details>
 
-Mutates the network. See [Methods/Mutation](https://github.com/wagenaartje/neataptic/wiki/Mutation).
+<details> 
+  <summary>toJSON/fromJSON</summary>
+   Networks can be stored as JSON's and then restored back:
 
-## toJSON/fromJSON
-
-Networks can be stored as JSON's and then restored back:
-
-```js
+<pre>
 var exported = myNetwork.toJSON();
 var imported = Network.fromJSON(exported);
-```
+</pre>
 
-`imported` will be a new instance of `Network` that is an exact clone of `myNetwork`.
+<code>imported</code> will be a new instance of <code>Network</code> that is an exact clone of <code>myNetwork</code>.
+</details>
 
+<details> 
+  <summary>crossOver</summary>
+   Creates a new 'baby' network from two parent networks. Networks are not required to have the same size, however input and output size should be the same!
 
-## crossOver
-
-Creates a new 'baby' network from two parent networks. Networks are not required to have the same size, however input and output size should be the same!
-
-```javascript
+<pre>
 // Initialise two parent networks
 var network1 = new Architect.Perceptron(2, 4, 3);
 var network2 = new Architect.Perceptron(2, 4, 5, 3);
 
 // Produce an offspring
 var network3 = Network.crossOver(network1, network2);
-```
+</pre>
+</details>
 
-## set
-Sets the properties of all nodes in the network to the given values, e.g.:
+<details> 
+  <summary>set</summary>
+   Sets the properties of all nodes in the network to the given values, e.g.:
 
-```javascript
+<pre>
 var network = new Architect.Random(4, 4, 1);
 
 // All nodes in 'network' now have a bias of 1
 network.set({bias: 1});
-```
+</pre>
+</details>
 
-## clear
-Clears the context of the network. Useful for predicting timeseries with LSTM's. `clear()` has little to no effecton regular NN, use on RNN's!
+<details> 
+  <summary>clear</summary>
+   Clears the context of the network. Useful for predicting timeseries with LSTM's. `clear()` has little to no effecton regular NN, use on RNN's!
+</details>
+
+## Properties
+Each network only has a small number of properties.
+
+<details> 
+  <summary>input</summary>
+   Input size of the network
+</details>
+
+<details> 
+  <summary>output</summary>
+   Output size of the network
+</details>
+
+<details> 
+  <summary>nodes</summary>
+   Array of nodes
+</details>
+
+<details> 
+  <summary>connections</summary>
+   Array of connections
+</details>
+
+<details> 
+  <summary>gates</summary>
+   Array of gated connections
+</details>
+
+<details> 
+  <summary>selfconns</summary>
+   Array of self connections
+</details>
+
+
+
