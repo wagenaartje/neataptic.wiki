@@ -209,37 +209,17 @@ Here are some evolution examples:
 var network = new Network(2,1);
 
 // trainingSet is the same as in the previous example
-var results = network.evolve(trainingSet, {
+network.evolve(trainingSet, {
   mutation: Methods.Mutation.FFW,
   equal: true,
   elitism: 5,
   mutationRate: 0.5
 });
 
-results.evolved.activate([0,0]); // 0.2413
-results.evolved.activate([0,1]); // 1.0000
-results.evolved.activate([1,0]); // 0.7663
-results.evolved.activate([1,1]); // -0.008
-</pre>
-</details>
-<details> 
-  <summary>Sequence timeseries</summary>
-<pre>
-var network = new neataptic.Architect.LSTM(1,1,1);
-
-// Train the XOR gate (in sequence!)
-lstm.train([{ input: [0], output: [0]},
-            { input: [1], output: [1]},
-            { input: [1], output: [0]},
-            { input: [0], output: [1]},
-            { input: [0], output: [0]}]);
-
-// It now outputs a high value when input is changed :)
-lstm.activate([0]); // 0.0004
-lstm.activate([1]); // 0.8994
-lstm.activate([1]); // 0.0921
-lstm.activate([0]); // 0.9493
-lstm.activate([0]); // 0.0332
+network.activate([0,0]); // 0.2413
+network.activate([0,1]); // 1.0000
+network.activate([1,0]); // 0.7663
+network.activate([1,1]); // -0.008
 </pre>
 </details>
 
