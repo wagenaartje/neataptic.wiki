@@ -28,4 +28,4 @@ drawGraph(network.graph(1000, 800), '.svg');
 
 will produce:
 
-<img src="https://i.gyazo.com/fc9af3fecee9e7474e8a386657250e17.png" width="100%"/>
+<img src="https://i.gyazo.com/a6a8076ce043f4892d0a77c6f816f0c0.png" width="100%"/>
