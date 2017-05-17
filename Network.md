@@ -13,7 +13,7 @@ If you want to create more advanced networks, check out the 'Networks' tab on th
 ## Functions
 
 <details> 
-  <summary><b>train</b></summary>
+  <summary>train</summary>
    The train method allows you to train your network with given parameters. It also has an option for <a href="https://en.wikipedia.org/wiki/Cross-validation_(statistics)">cross-validation</a>.
 
 <pre>
@@ -134,8 +134,12 @@ PS: don't use cross validation for small sets, this is just an example!
 </details>
 
 <details> 
-  <summary><b>evolve</b></summary>
-  The evolve function will evolve the network to conform the given training set. If you want to perform neuroevolution on problems without a training set, check out <a href="https://github.com/wagenaartje/neataptic/wiki/NEAT">this wiki page</a>. This function may not always be succesful, so always specify a number of iterations for it too maximally run. The constructor:
+  <summary>evolve</summary>
+  <p>The evolve function will evolve the network to conform the given training set. If you want to perform neuroevolution on problems without a training set, check out <a href="https://github.com/wagenaartje/neataptic/wiki/NEAT">this wiki page</a>. This function may not always be succesful, so always specify a number of iterations for it too maximally run.</p>
+
+<a href="https://wagenaartje.github.io/neataptic/articles/neuroevolution/">View a whole bunch of neuroevolution algorithms set up with Neataptic here.</a>
+
+The constructor:
 
 <pre>
 myNetwork.evolve(set, options);
