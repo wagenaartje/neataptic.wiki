@@ -40,6 +40,26 @@ myNode.mutate(Methods.Mutation.<MUTATION_METHOD>);
 myNode.mutate(Methods.Mutation.MOD_BIAS);
 ```
 
+For `network.evolve()` and `neat()` options, specify a list of mutation methods as follows in the options (example):
+
+```js
+network.evolve(trainingset, {
+  mutation: [Methods.Mutation.MOD_BIAS, Methods.Mutation.ADD_NODE]
+}
+```
+
+You can also specify groups of methods:
+
+```js
+network.evolve(trainingset, {
+  mutation: Methods.Mutation.ALL // all mutation methods
+}
+
+network.evolve(trainingset, {
+  mutation: Methods.Mutation.FFW// all feedforward mutation methods
+}
+```
+
 # Config
 Some methods are configurable! You can change these config values as follows:
 
