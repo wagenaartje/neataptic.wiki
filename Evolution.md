@@ -37,7 +37,7 @@ The mutate operation does not have to be called, but should always be called aft
 
 So a loop could look something like this:
 ```js
-var notFinished = true;;
+var notFinished = true;
 while(notFinished){
   evol.evaluate();
   if(evol.getAverage() > 190){
@@ -56,13 +56,13 @@ Sets the size of your pool. If you set it to 100 for example, there will be 100 
 ##### mutationRate
 Sets the mutation rate of the new population. If you set the mutation to 0.1, there will be a 10% chance of a neural network mutating. If you have a neural network with size 100, there will be approximately 10 mutations. The default value is `0.05`.
 ##### mutationMethod 
-Sets the [mutation method](https://github.com/wagenaartje/gynaptic/wiki/Mutation) used in the evolutionary algorithm. The methods should be specified in an array, e.g. `[Methods.Mutation.SWAP_BIAS]`. Multiple mutation methods can be given, the algorithm will choose one of these randomly every mutation. The default value is `[Methods.Mutation.MODIFY_RANDOM_WEIGHT]`.
+Sets the [mutation method](https://github.com/wagenaartje/gynaptic/wiki/Mutation) used in the evolutionary algorithm. The methods should be specified in an array, e.g. `[Methods.Mutation.SWAP_BIAS]`. Multiple mutation methods can be given, the algorithm will choose one of these randomly, every mutation. The default value is `[Methods.Mutation.MODIFY_RANDOM_WEIGHT]`.
 ##### generationMethod
-Sets the [generation method](https://github.com/wagenaartje/gynaptic/wiki/Generation) used in the evolutionary algorithm. The methods should be specified in an array, e.g. `[Methods.Generation.DEFAULT]`. Multiple mutation methods can be given, the algorithm will choose one of these randomly every mutation. The default value is `[Methods.Generation.POINTS]`.
+Sets the [generation method](https://github.com/wagenaartje/gynaptic/wiki/Generation) used in the evolutionary algorithm. The methods should be specified in an array, e.g. `[Methods.Generation.DEFAULT]`. Multiple mutation methods can be given, the algorithm will choose one of these randomly, every mutation. The default value is `[Methods.Generation.POINTS]`.
 ##### crossOverMethod
-Sets the [crossover method](https://github.com/wagenaartje/gynaptic/wiki/Breeding) used in the evolutionary algorithm. The methods should be specified in an array, e.g. `[Methods.Crossover.TWO_POINT]`. Multiple crossover methods can be given, the algorithm will choose one of these randomly every crossover. The default value is `[Methods.Crossover.UNIFORM]`.
+Sets the [crossover method](https://github.com/wagenaartje/gynaptic/wiki/Breeding) used in the evolutionary algorithm. The methods should be specified in an array, e.g. `[Methods.Crossover.TWO_POINT]`. Multiple crossover methods can be given, the algorithm will choose one of these randomly, every crossover. The default value is `[Methods.Crossover.UNIFORM]`.
 ##### selectionMethod 
-Sets the [selection method](https://github.com/wagenaartje/gynaptic/wiki/Selection) used in the evolutionary algorithm. The methods should be specified in an array, e.g. `[Methods.Selection.FITNESS_PROPORTIONATE_SELECTION]`. Multiple selection methods can be given, the algorithm will choose one of these randomly every selection. The default value is `[Methods.Selection.FITNESS_PROPORTIONATE]`.
+Sets the [selection method](https://github.com/wagenaartje/gynaptic/wiki/Selection) used in the evolutionary algorithm. The methods should be specified in an array, e.g. `[Methods.Selection.FITNESS_PROPORTIONATE_SELECTION]`. Multiple selection methods can be given, the algorithm will choose one of these randomly, every selection. The default value is `[Methods.Selection.FITNESS_PROPORTIONATE]`.
 ##### fitnessFunction
 Sets the fitness function used in the evolutionary algorithm. This is the most vital parent, and this is the only option that **has** to be set. The fitness function accepts a neural network as an input, activites it one or multiple time, and calculates a fitness from its output. 
 
@@ -75,9 +75,9 @@ function(network){
 
 As you see, the function activates the neural network with input `0` and multiplies the result with 200 to get the fitness of the network. This is returned to the evolutionary algorithm, which will take over control from then.
 ##### networkSize
-Sets the network size of the evolutionary algorithm. Note that this is **not** the pool size. The network size should be given as an array of numbers, where the first number represents the input size and the last number represents the output size. All numbers inbetween represent sizes of hidden layers. Take a look at this [wiki page](https://github.com/cazala/synaptic/wiki/Networks) to see how networks are constructed. When input `[1,2,2,1]` is given, there is an input layer with one neuron, two hidden layers with two neurons and one output layer with one neuron. The default value is `[1,4,1]`.
+Sets the network size of the evolutionary algorithm. Note that this is **not** the pool size. The network size should be given as an array of numbers, where the first number represents the input size and the last number represents the output size. All numbers in-between represent sizes of hidden layers. Take a look at this [wiki page](https://github.com/cazala/synaptic/wiki/Networks) to see how networks are constructed. When input `[1,2,2,1]` is given, there is an input layer with one neuron, two hidden layers with two neurons and one output layer with one neuron. The default value is `[1,4,1]`.
 ##### elitism
-Sets the elitism amount of the evolutionary algorithm. [Elitism](https://en.wikipedia.org/wiki/Genetic_algorithm#Elitism) means copying the best `n` neural networks from the previous generation to the next generation without having a crossover step in betwee. These neural networks still have `mutationRate` chance of being mutated though! The default value is `1/20` of `size`.
+Sets the elitism amount of the evolutionary algorithm. [Elitism](https://en.wikipedia.org/wiki/Genetic_algorithm#Elitism) means copying the best `n` neural networks from the previous generation to the next generation without having a crossover step in between. These neural networks still have `mutationRate` chance of being mutated though! The default value is `1/20` of `size`.
 
 ### Functions
 ##### getFittestGenome
