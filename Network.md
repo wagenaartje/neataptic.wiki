@@ -178,6 +178,11 @@ This penalty will get added on top of the error. Your growth should be a very sm
   <summary>log</summary>
    If set to <code>n</code>, will output every <code>n</code> iterations (<code>log : 1</code> will log every iteration)
 </details>
+
+<details> 
+  <summary>clear</summary>
+   If set to <code>true</code>, will clear the network after every activation. This is useful for evolving recurrent networks, more importantly for timeseries prediction. Default: <code>false</code>
+</details>
 &zwnj;
 
 This function will output an object containing the final error, amount of iterations, time and the evolved network:
