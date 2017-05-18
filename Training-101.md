@@ -74,4 +74,4 @@ myNetwork.activate([1,1]); // [0.1639697315652196]
 And it works! If you want it to be more precise, lower the target error.
 
 ### Help
-If you need more help, feel free to create an issue [here](https://github.com/wagenaartje/neataptic/issues)
+If you need more help, feel free to create an issue [here](https://github.com/wagenaartje/neataptic/issues)!
