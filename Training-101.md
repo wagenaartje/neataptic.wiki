@@ -1,7 +1,7 @@
-Training your network is not that hard to do - it's the prepration that is harder. First of all, you should normalize your data. That means you have to convert all your input and output data to values within a range of `0` to `1`. If you are unsure how to do this, visit the [Normalization 101](https://github.com/wagenaartje/neataptic/wiki/Normalization-101) page.
+Training your network is not that hard to do - it's the preparation that is harder. 
 
 ### The training set 
-Each training sample in your training set should be an object that looks as follows:
+First of all, you should normalize your data. That means you have to convert all your input and output data to values within a range of `0` to `1`. If you are unsure how to do this, visit the [Normalization 101](https://github.com/wagenaartje/neataptic/wiki/Normalization-101) page. Each training sample in your training set should be an object that looks as follows:
 
 ```javascript
 { input: [], output: [] }
