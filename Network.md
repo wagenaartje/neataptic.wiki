@@ -4,7 +4,7 @@ Networks are very easy to create. All you have to do is specify an `input` size 
 // Network with 2 input neurons and 1 output neuron
 var myNetwork = new Network(2, 1);
 
-// If you want to create multi-layred networks
+// If you want to create multi-layered networks
 var myNetwork = new Architect.Perceptron(5, 20, 10, 5, 1);
 ```
 
