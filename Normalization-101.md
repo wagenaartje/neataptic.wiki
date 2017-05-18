@@ -69,5 +69,13 @@ Max values:
 * `sold`: 1000
 * `price` : 300
 
+Please note, that these inputs should be provided in arrays for neural networks in Neataptic:
+
+```javascript
+[ 0.4665, 0.352, 0.00317, 1, 0, 0, 1, 0, 0 ]
+[ 0.77,   0.103, 0.01733, 0, 1, 0, 0, 1, 0 ]
+[ 0.0115, 0.005, 0.40433, 0, 0, 1, 0, 0, 1 ]
+```
+
 
 
