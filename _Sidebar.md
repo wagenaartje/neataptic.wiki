@@ -12,6 +12,7 @@ Networks
 * [LSTM](https://github.com/wagenaartje/neataptic/wiki/LSTM)
 * [NARX](https://github.com/wagenaartje/neataptic/wiki/NARX)
 * [Random](https://github.com/wagenaartje/neataptic/wiki/Random)
+* [Hopfield](https://github.com/wagenaartje/neataptic/wiki/Hopfield)
 * [Construct](https://github.com/wagenaartje/neataptic/wiki/Construct)
 <hr>
 
