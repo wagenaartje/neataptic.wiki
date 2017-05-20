@@ -1,0 +1,1 @@
+Check out all architecture types on the RIGHT menu.
