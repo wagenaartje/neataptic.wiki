@@ -67,6 +67,11 @@ However, options allow you to finetune the training process:
 </details>
 
 <details> 
+  <summary>schedule</summary>
+    You can schedule tasks to happen every `n` iterations. An example of usage is <code>schedule : { function: function(){console.log(Date.now)}, iterations: 5}</code>. This will log the time every 5 iterations. This option allows for complex scheduled tasks during training.
+</details>
+
+<details> 
   <summary>clear</summary>
    If set to <code>true</code>, will clear the network after every activation. This is useful for training <a href="https://github.com/wagenaartje/neataptic/wiki/Architect#lstm">LSTM</a>'s, more importantly for timeseries prediction. Default: <code>false</code>
 </details>
@@ -181,6 +186,11 @@ This penalty will get added on top of the error. Your growth should be a very sm
 <details> 
   <summary>log</summary>
    If set to <code>n</code>, will output every <code>n</code> iterations (<code>log : 1</code> will log every iteration)
+</details>
+
+<details> 
+  <summary>schedule</summary>
+    You can schedule tasks to happen every `n` iterations. An example of usage is <code>schedule : { function: function(){console.log(Date.now)}, iterations: 5}</code>. This will log the time every 5 iterations. This option allows for complex scheduled tasks during evolution.
 </details>
 
 <details> 
