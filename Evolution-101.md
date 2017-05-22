@@ -19,7 +19,7 @@ var myTrainingSet = [
 ```
 
 ### The network architecture
-You can start off with _any_ architecture. You can even use the evolution process to optimize already trained networks. However, I advise you to start with an empty network, as origianlly described in the [NEAT](http://nn.cs.utexas.edu/downloads/papers/stanley.ec02.pdf) paper. The constructor of an empty network is as follows:
+You can start off with _any_ architecture. You can even use the evolution process to optimize already trained networks. However, I advise you to start with an empty network, as originally described in the [NEAT](http://nn.cs.utexas.edu/downloads/papers/stanley.ec02.pdf) paper. The constructor of an empty network is as follows:
 
 ```javascript
 var myNetwork = new Network(inputSize, outputSize);
