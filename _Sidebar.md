@@ -25,6 +25,7 @@ Neural architecture
 <hr>
 
 Methods
+* [Regularization](https://github.com/wagenaartje/neataptic/wiki/Regularization)
 * [Mutation](https://github.com/wagenaartje/neataptic/wiki/Mutation)
 * [Selection](https://github.com/wagenaartje/neataptic/wiki/Selection)
 * [Activation](https://github.com/wagenaartje/neataptic/wiki/Activation)
