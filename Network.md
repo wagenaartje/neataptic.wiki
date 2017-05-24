@@ -57,6 +57,12 @@ However, options allow you to finetune the training process:
 </details>
 
 <details> 
+  <summary>dropout</summary>
+   Sets the dropout of the hidden network nodes. Read more about it on the <a href="https://github.com/wagenaartje/neataptic/wiki/Regularization">Regularization</a> page. Default: <code>0</code>.
+</details>
+
+
+<details> 
   <summary>shuffle</summary>
    When set to <code>true</code>, will shuffle the training data every iteration. A good option to use if your network is performing less in cross validation than in the real training set. Default: <code>false</code>
 </details>
@@ -77,7 +83,7 @@ However, options allow you to finetune the training process:
 </details>
 &zwnj;
 
-So the followign setup will train until the error of <code>0.0001</code> is reached or if the iterations hit <code>1000</code>. It will log the status every iteration as well. The rate has been lowered to <code>0.2</code>.
+So the following setup will train until the error of <code>0.0001</code> is reached or if the iterations hit <code>1000</code>. It will log the status every iteration as well. The rate has been lowered to <code>0.2</code>.
 
 <pre>
 var network = new Architect.Perceptron(2,4,1);
