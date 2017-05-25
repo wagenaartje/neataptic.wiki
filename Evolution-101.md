@@ -52,7 +52,8 @@ Check out the evolution options [here](https://github.com/wagenaartje/neataptic/
 * `mutationRate: 0.5` - I want to increase the mutation rate to surpass possible local optima.
 
 So let's put it all together:
-```
+
+```javascript
 myNetwork.evolve(myTrainingSet, {
   mutation: Methods.Mutation.FFW,
   equal: true,
