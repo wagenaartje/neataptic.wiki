@@ -10,6 +10,7 @@ Main
 Networks
 * [Perceptron](https://github.com/wagenaartje/neataptic/wiki/Perceptron)
 * [LSTM](https://github.com/wagenaartje/neataptic/wiki/LSTM)
+* [GRU](https://github.com/wagenaartje/neataptic/wiki/GRU)
 * [NARX](https://github.com/wagenaartje/neataptic/wiki/NARX)
 * [Random](https://github.com/wagenaartje/neataptic/wiki/Random)
 * [Hopfield](https://github.com/wagenaartje/neataptic/wiki/Hopfield)
