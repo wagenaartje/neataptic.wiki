@@ -29,7 +29,6 @@ var trainingSet = [
   { input: [0], output: [0]}
 ];
 
-
 var network = new Architect.GRU(1,1,1);
 
 // Train a sequence: 00100100..
