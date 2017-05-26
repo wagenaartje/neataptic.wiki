@@ -1,3 +1,5 @@
+> Please be warned: GRU is still being tested, it might not always work for your dataset.
+
 The Gated Recurrent Unit network is very similar to the LSTM network. GRU networks have óne gate less and no selfconnections. Similarly to LSTM's, GRU's are well-suited to classify, process and predict time series when there are very long time lags of unknown size between important events.
 
 ![Gated Recurrent Unit](http://colah.github.io/posts/2015-08-Understanding-LSTMs/img/LSTM3-var-GRU.png)
