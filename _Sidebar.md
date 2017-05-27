@@ -22,6 +22,7 @@ Neural architecture
 * [Group](https://github.com/wagenaartje/neataptic/wiki/Group)
 * [Node](https://github.com/wagenaartje/neataptic/wiki/Node)
 * [Connection](https://github.com/wagenaartje/neataptic/wiki/Connection)
+* [Layer](https://github.com/wagenaartje/neataptic/wiki/Layer)
 
 <hr>
 
