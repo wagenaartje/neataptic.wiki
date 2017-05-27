@@ -7,7 +7,7 @@ Main
 
 <hr>
 
-Built-in networks
+Preconfigured networks
 * [Perceptron](https://github.com/wagenaartje/neataptic/wiki/Perceptron)
 * [LSTM](https://github.com/wagenaartje/neataptic/wiki/LSTM)
 * [GRU](https://github.com/wagenaartje/neataptic/wiki/GRU)
