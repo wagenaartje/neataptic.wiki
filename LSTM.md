@@ -23,7 +23,8 @@ var options = {
   memoryToMemory: false,      // default is false
   outputToMemory: false,      // default is false
   outputToGates: false,       // default is false
-  inputToOutput: true         // default is true
+  inputToOutput: true,         // default is true
+  inputToDeep: true           // default is true
 };
 
 var myLSTM = new Architect.LSTM(2, 4, 4, 4, 1, options);
