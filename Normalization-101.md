@@ -40,7 +40,7 @@ So we need to choose a value that is `>=933`, but also `>= future values` and it
 ```javascript
 // Normalize the data with a maximum value (=2000)
 stock: 933 -> 933/2000 -> 0.4665
-stock: 154 -> 154/2000 -> 0.77
+stock: 154 -> 154/2000 -> 0.077
 stock: 23  ->  23/2000 -> 0.0115
 ```
 
