@@ -1,1 +1,1 @@
-Check out all architecture types on the RIGHT menu.
+This has been migrated. Visit the [new page](https://wagenaartje.github.io/neataptic/docs/architecture/)!
