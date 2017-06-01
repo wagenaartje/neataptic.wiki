@@ -60,7 +60,7 @@ So applying what I have explained above creates our normalized data, note that t
 
 ```javascript
 { stock: 0.4665, sold: 0.352, price: 0.00317, drinks: 1, foods: 0, electronics: 0, id40: 1, id67: 0, id150: 0 }
-{ stock: 0.77,   sold: 0.103, price: 0.01733, drinks: 0, foods: 1, electronics: 0, id40: 0, id67: 1, id150: 0 }
+{ stock: 0.077,   sold: 0.103, price: 0.01733, drinks: 0, foods: 1, electronics: 0, id40: 0, id67: 1, id150: 0 }
 { stock: 0.0115, sold: 0.005, price: 0.40433, drinks: 0, foods: 0, electronics: 1, id40: 0, id67: 0, id150: 1 }
 ```
 
@@ -73,7 +73,7 @@ Please note, that these inputs should be provided in arrays for neural networks 
 
 ```javascript
 [ 0.4665, 0.352, 0.00317, 1, 0, 0, 1, 0, 0 ]
-[ 0.77,   0.103, 0.01733, 0, 1, 0, 0, 1, 0 ]
+[ 0.077,   0.103, 0.01733, 0, 1, 0, 0, 1, 0 ]
 [ 0.0115, 0.005, 0.40433, 0, 0, 1, 0, 0, 1 ]
 ```
 
