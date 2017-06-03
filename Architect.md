@@ -1,1 +1,1 @@
-This has been migrated. Visit the [new page](https://wagenaartje.github.io/neataptic/docs/architecture/)!
+This has been migrated. Visit the [new page](https://wagenaartje.github.io/neataptic/docs/architecture/architecture/)!
