@@ -4,7 +4,7 @@
 
 Neataptic is thé Javascript neural network solution. Not only does it allow you to create neural networks on-the-go, it also allows you to visualise your networks to understand what's really going on. An important aspect that neataptic introduces in comparison with its competitors is neuro-evolution. You can evolve neural networks through a process described in the NEAT paper. 
 
-This allows compability with all kinds of projects; training an XOR gate, controlling a robot or an image classifier.
+This allows compatability with all kinds of projects; training an XOR gate, controlling a robot, or classifying an image.
 
 
 ## Where to go?
